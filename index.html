@@ -3,181 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ТАИСИЯ ЧЕГОДАЕВА</title>
-<meta name="description" content="Таисия Чегодаева — BI-аналитик и разработчик. Дашборды, ETL, системный анализ, Telegram-боты, веб.">
+<title>Таисия Чегодаева — BI-аналитик</title>
+<meta name="description" content="Таисия Чегодаева. BI-аналитик. Собираю отчётность с нуля — дашборды, ETL, системный анализ. Кейсы, судоку, контакты.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
-<body>
+<body data-page="home">
 
-<header class="bar">
-  <div class="bar__in">
-    <span class="bar__mark">Таисия Чегодаева</span>
-    <span class="bar__sep">/</span>
-    <span class="bar__role" data-i18n="bar.role">BI-аналитик · разработчик</span>
-    <nav class="bar__nav">
-      <a href="#works" data-i18n="nav.work">работы</a>
-      <a href="#about" data-i18n="nav.about">о себе</a>
-      <a href="#contact" data-i18n="nav.contact">контакт</a>
-      <button class="bar__lang" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
-    </nav>
+<nav class="nav">
+  <div class="nav__in">
+    <a href="index.html" aria-current="page">Таисия</a>
+    <a href="works.html">Работы</a>
+    <a href="about.html">О себе</a>
+    <a href="sudoku.html">Судоку</a>
+    <a class="nav__tg" href="https://t.me/taisechko" target="_blank" rel="noopener">Телеграм</a>
   </div>
-</header>
+</nav>
 
 <main>
 
-  <!-- HERO -->
-  <section class="hero grain">
-    <div class="wrap">
-      <h1 class="hero__name">
-        <span class="l">Таисия</span>
-        <span class="l l--2">Чегодаева</span>
-      </h1>
-      <p class="hero__line" data-i18n="hero.line">
-        <b>BI-аналитик</b> · дашборды · ETL · системный анализ · боты и веб
-      </p>
-    </div>
+  <section class="wrap hero grain">
+    <h1 class="hero__name"><span>Таисия</span><span class="dim">Чегодаева</span></h1>
+    <p class="hero__line">BI-аналитик · дашборды · ETL · системный анализ</p>
   </section>
 
-  <!-- WORKS -->
-  <section id="works">
-    <div class="wrap">
-      <h2 class="shead"><span class="n">§</span><span data-i18n="work.head">Работы</span></h2>
-      <p class="works__hint" data-i18n="works.hint">наведи на папку → торчат листы с проектами · клик — подробнее</p>
-
-      <div class="folders">
-        <article class="folder folder--silver" tabindex="0" aria-label="BI и данные — 3 проекта">
-          <span class="folder__clip" aria-hidden="true"></span>
-          <ul class="folder__sheets">
-            <li><button class="sheet" data-proj="p1"><b>01</b><span data-i18n="p1.t">CRM + API → дашборды</span></button></li>
-            <li><button class="sheet" data-proj="p2"><b>02</b><span data-i18n="p2.t">Прогулки · NDA</span></button></li>
-            <li><button class="sheet" data-proj="p6"><b>06</b><span data-i18n="p6.t">ETL · Airflow · SQL</span></button></li>
-          </ul>
-          <div class="folder__face">
-            <span class="folder__label" data-i18n="cat.bi">BI &amp; данные</span>
-            <span class="folder__meta" data-i18n="cat.bi.n">3 проекта</span>
-          </div>
-        </article>
-
-        <article class="folder folder--black" tabindex="0" aria-label="Боты — 2 проекта">
-          <span class="folder__clip" aria-hidden="true"></span>
-          <ul class="folder__sheets">
-            <li><button class="sheet" data-proj="p3"><b>03</b><span data-i18n="p3.t">Бот «Староста»</span></button></li>
-            <li><button class="sheet" data-proj="p4"><b>04</b><span data-i18n="p4.t">Новостной бот</span></button></li>
-          </ul>
-          <div class="folder__face">
-            <span class="folder__label" data-i18n="cat.bots">Боты</span>
-            <span class="folder__meta" data-i18n="cat.bots.n">2 проекта</span>
-          </div>
-        </article>
-
-        <article class="folder folder--leopard" tabindex="0" aria-label="Веб — 1 проект">
-          <span class="folder__clip" aria-hidden="true"></span>
-          <ul class="folder__sheets">
-            <li><button class="sheet" data-proj="p5"><b>05</b><span data-i18n="p5.t">Веб для стартапа</span></button></li>
-          </ul>
-          <div class="folder__face">
-            <span class="folder__label" data-i18n="cat.web">Веб</span>
-            <span class="folder__meta" data-i18n="cat.web.n">1 проект</span>
-          </div>
-        </article>
-      </div>
-
-      <div class="drawer" id="drawer" hidden aria-live="polite">
-        <button class="drawer__x" id="drawer-x" type="button" aria-label="Закрыть">×</button>
-        <span class="drawer__n" id="d-n">01</span>
-        <h3 class="drawer__t" id="d-t"></h3>
-        <p class="drawer__role" id="d-role"></p>
-        <div class="drawer__tags" id="d-tags"></div>
-        <div class="drawer__preview" id="d-prev"><span data-i18n="prev">превью — по запросу</span></div>
-      </div>
+  <section class="wrap">
+    <div class="shead"><span class="num">01</span><h2>Работы</h2></div>
+    <div class="feat">
+      <a href="works/case.html?p=p1">
+        <span class="feat__n">01</span>
+        <span class="feat__t">Отчётность из CRM и API</span>
+        <span class="feat__s">Полный цикл — от загрузки данных до дашбордов. Там, где до этого считали в экселе руками.</span>
+      </a>
+      <a href="works/case.html?p=p3">
+        <span class="feat__n">02</span>
+        <span class="feat__t">Бот «Староста»</span>
+        <span class="feat__s">Организационный бот для учебной группы. 33 человека, живые сценарии.</span>
+      </a>
+      <a href="works/case.html?p=p5">
+        <span class="feat__n">03</span>
+        <span class="feat__t">Веб-приложение для стартапа</span>
+        <span class="feat__s">Разработка функциональности на JavaScript под продуктовые задачи.</span>
+      </a>
     </div>
+    <p class="mono" style="font-size:var(--fs-xs);letter-spacing:.1em;text-transform:uppercase;padding-block:18px 4px"><a href="works.html" style="text-decoration:underline;text-underline-offset:4px">Все работы →</a></p>
   </section>
 
-  <!-- project sources (hidden) -->
-  <div id="proj-src" hidden>
-    <div data-proj="p1" data-n="01">
-      <span data-i18n="p1.t">CRM + API → дашборды</span>
-      <p data-i18n="p1.role">Полный цикл: источники через REST API → витрины в PostgreSQL / ClickHouse → унификация метрик → дашборды и регулярная отчётность для бизнес-команд. Автообновление данных. 2023–2026.</p>
-      <em>DataLens|Power BI|ETL|SQL|ClickHouse</em>
-    </div>
-    <div data-proj="p2" data-n="02">
-      <span data-i18n="p2.t">Приложение для прогулок · NDA</span>
-      <p data-i18n="p2.role">Аналитик и частично координатор: требования к функциональности и метрикам, согласование целей и показателей, постановка задач команде, контроль статуса.</p>
-      <em>требования|метрики|координация|NDA</em>
-    </div>
-    <div data-proj="p3" data-n="03">
-      <span data-i18n="p3.t">Telegram-бот «Староста»</span>
-      <p data-i18n="p3.role">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Живые пользовательские сценарии, реальная аудитория — 33 человека.</p>
-      <em>Python|Bot API|UX</em>
-    </div>
-    <div data-proj="p4" data-n="04">
-      <span data-i18n="p4.t">Новостной бот с автопостингом</span>
-      <p data-i18n="p4.role">Пайплайн: парсинг источников → отбор релевантного → переформулировка нейромоделью → публикация в Telegram. Снижение ручной работы.</p>
-      <em>парсинг|LLM|автоматизация</em>
-    </div>
-    <div data-proj="p5" data-n="05">
-      <span data-i18n="p5.t">Веб-приложение для стартапа</span>
-      <p data-i18n="p5.role">Проектная разработка функциональности на JavaScript в рамках продуктовых задач стартапа.</p>
-      <em>JavaScript|продукт</em>
-    </div>
-    <div data-proj="p6" data-n="06">
-      <span data-i18n="p6.t">ETL на Airflow · EDA · SQL</span>
-      <p data-i18n="p6.role">Учебно-прикладное: автоматизированный сбор и подготовка данных на Apache Airflow, аналитика на Python (EDA, визуализация), задачи по SQL и проектированию витрин.</p>
-      <em>Airflow|Python|SQL|EDA</em>
-    </div>
-  </div>
-
-  <!-- ABOUT — one fully graphite screen -->
-  <section id="about" class="about grain">
-    <div class="wrap">
-      <h2 class="shead"><span class="n">§</span><span data-i18n="about.head">О себе</span></h2>
-      <div class="about__cols">
-        <div class="about__text">
-          <p data-i18n="about.p1"><b>Собираю BI-отчётность с нуля</b> — от качества данных и метрик до дашбордов в DataLens и Power BI.</p>
-          <p data-i18n="about.p2">Тяну весь цикл: интеграции и API, витрины в ClickHouse и PostgreSQL, автоматизация обновления данных, работа со стейкхолдерами.</p>
-          <p data-i18n="about.p3">Пишу то, что данные порождает: Telegram-боты на Python, веб на JavaScript, сайты на Tilda.</p>
-          <p data-i18n="about.p4">Часть проектов под NDA — задачи, стек и результаты обсуждаю лично.</p>
-        </div>
-        <div class="about__meta">
-          <h3 data-i18n="about.stackh">Стек</h3>
-          <ul class="about__list">
-            <li>SQL</li><li>Python</li><li>pandas</li><li>DataLens</li><li>Power BI</li><li>ClickHouse</li><li>PostgreSQL</li><li>Airflow</li><li>REST API</li><li>BPMN/UML</li><li>JavaScript</li><li>Tilda</li><li>Git</li>
-          </ul>
-          <h3 data-i18n="about.eduh">Образование · сертификаты</h3>
-          <ul class="about__edu">
-            <li><b>Yandex Cloud — DataLens</b><span data-i18n="edu1">сертификат, 21.02.2026</span></li>
-            <li><b>Яндекс — «Статистика и А/Б тесты»</b><span data-i18n="edu2">курс</span></li>
-            <li><b>РЭУ им. Г. В. Плеханова</b><span data-i18n="edu3">информатика и вычислительная техника</span></li>
-            <li><b data-i18n="edu4b">Школа Иннотех — системный аналитик</b><span data-i18n="edu4">обучение и отбор</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
+  <section class="wrap now">
+    <div><span>слушаю</span><span>оксимирон · земфира · тяжёлый рок</span></div>
+    <div><span>читаю</span><span>нонфикшн про данные и продукт</span></div>
+    <div><span>судоку</span><span>решено <span id="sk-count">0</span></span></div>
   </section>
 
-  <!-- CONTACT — the single rose -->
-  <section id="contact" class="contact grain">
-    <div class="wrap">
-      <h2 class="contact__h" data-i18n="contact.head">Контакт</h2>
-      <div class="contact__list">
-        <div class="contact__row">
-          <span class="k">email</span>
-          <button type="button" data-copy="taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</button>
-        </div>
-        <div class="contact__row">
-          <span class="k">telegram</span>
-          <a href="https://t.me/taisechko" target="_blank" rel="noopener">@taisechko</a>
-        </div>
-        <div class="contact__row">
-          <span class="k" data-i18n="contact.phone">телефон</span>
-          <a href="tel:+79660382721">+7 (966) 038-27-21</a>
-        </div>
-        <div class="contact__row">
-          <span class="k" data-i18n="contact.geo">гео</span>
-          <span data-i18n="contact.geov">Москва / удалённо</span>
-        </div>
-      </div>
+  <section class="wrap invite grain">
+    <h2 class="invite__h">Напишите</h2>
+    <p class="lede" style="padding-block:6px 0">Аналитика, BI, ETL, автоматизация отчётности, боты. Отвечаю в течение дня.</p>
+    <div class="invite__rows">
+      <a href="https://t.me/taisechko" target="_blank" rel="noopener"><span class="k">telegram</span><span>@taisechko</span></a>
+      <button type="button" data-copy="taisiyachegodaeva@gmail.com"><span class="k">email</span><span>taisiyachegodaeva@gmail.com</span></button>
     </div>
   </section>
 
@@ -185,11 +68,10 @@
 
 <footer class="foot wrap">
   <span>© <span id="year">2026</span> Таисия Чегодаева</span>
-  <span data-i18n="foot.tag">Выстиранный чёрный · молоко · пыльная роза</span>
-  <span>BI · ETL · боты</span>
+  <span>молоко · графит · серебро · розовый</span>
+  <span><a href="https://t.me/taisechko" target="_blank" rel="noopener">Телеграм →</a></span>
 </footer>
 
-<script src="js/i18n.js"></script>
-<script src="js/main.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>

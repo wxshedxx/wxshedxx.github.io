@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/index.html</loc></url>
+  <url><loc>/works.html</loc></url>
+  <url><loc>/about.html</loc></url>
+  <url><loc>/sudoku.html</loc></url>
+  <url><loc>/works/case.html?p=p1</loc></url>
+  <url><loc>/works/case.html?p=p2</loc></url>
+  <url><loc>/works/case.html?p=p3</loc></url>
+  <url><loc>/works/case.html?p=p4</loc></url>
+  <url><loc>/works/case.html?p=p5</loc></url>
+  <url><loc>/works/case.html?p=p6</loc></url>
+</urlset>

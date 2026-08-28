@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Судоку — Таисия Чегодаева</title>
+<meta name="description" content="Генератор судоку с тремя уровнями и своим решателем на бэктрекинге. Без библиотек.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="sudoku">
+
+<nav class="nav">
+  <div class="nav__in">
+    <a href="index.html">Таисия</a>
+    <a href="works.html">Работы</a>
+    <a href="about.html">О себе</a>
+    <a href="sudoku.html" aria-current="page">Судоку</a>
+    <a class="nav__tg" href="https://t.me/taisechko" target="_blank" rel="noopener">Телеграм</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="shead"><span class="num">/sudoku</span><h2>Судоку</h2></div>
+
+  <div class="sudoku-wrap">
+    <div class="sk-board" id="sk-board" role="grid" aria-label="Поле судоку"></div>
+
+    <div class="sk-panel">
+      <div class="sk-stat">
+        <span>время<b id="sk-timer">00:00</b></span>
+        <span>решено<b id="sk-solved">0</b></span>
+      </div>
+
+      <div class="sk-levels">
+        <button class="sk-btn" data-level="легко" type="button">легко</button>
+        <button class="sk-btn" data-level="средне" type="button" aria-pressed="true">средне</button>
+        <button class="sk-btn" data-level="сложно" type="button">сложно</button>
+      </div>
+
+      <div class="sk-actions">
+        <button class="sk-btn" id="sk-new" type="button">новая</button>
+        <button class="sk-btn" id="sk-undo" type="button">отменить ход</button>
+        <button class="sk-btn" id="sk-solve" type="button">решить</button>
+      </div>
+
+      <p id="sk-msg" class="mono" style="margin-top:14px;font-size:var(--fs-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--graphite)">уровень: средне</p>
+
+      <div class="sk-pad" id="sk-pad" aria-label="Ввод цифр"></div>
+
+      <p class="sk-note">
+        Судоку здесь, потому что резюме говорит, а работающий код показывает.
+        Генератор строит полное решение бэктрекингом, потом убирает клетки, пока решение
+        остаётся единственным. «Решить» запускает тот же перебор с возвратом.
+        <a href="js/sudoku.js">Код решателя →</a>
+      </p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot wrap">
+  <span>© <span id="year">2026</span> Таисия Чегодаева</span>
+  <span><a href="https://t.me/taisechko" target="_blank" rel="noopener">Нашли баг — напишите →</a></span>
+</footer>
+
+<script src="js/sudoku.js"></script>
+<script>try{document.getElementById('year').textContent=new Date().getFullYear();}catch(e){}</script>
+</body>
+</html>
