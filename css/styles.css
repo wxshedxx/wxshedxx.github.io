@@ -164,7 +164,9 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 .folder__face:has(.folder__pic) { border: 0; background: transparent !important; padding: 0; overflow: visible; }
 .folder__face:has(.folder__pic)::before, .folder__face:has(.folder__pic)::after { display: none; }
 .folder:has(.folder__pic) .folder__clip { display: none; }
-.folder__face:has(.folder__pic) .folder__label { position: absolute; left: 8%; bottom: 12%; z-index: 2; color: var(--wash); }
+.folder__face:has(.folder__pic) .folder__label { display: none; }
+.folder:has(.folder__pic) .folder__cap { color: var(--wash); font-weight: 500; }
+.folder:has(.folder__pic) .folder__cap b { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: var(--fs-s); display: block; margin-bottom: 2px; }
 .folder__sheets { position: absolute; left: 6%; right: 6%; top: 28px; height: 0; z-index: 1; list-style: none; }
 .sheet {
   position: absolute; left: 50%; top: 0; width: 86%; transform-origin: 50% 100%;
