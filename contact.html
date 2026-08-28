@@ -3,25 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Контакты — Таисия Чегодаева</title>
+<title>Контакт — Таисия Чегодаева</title>
 <meta name="description" content="Связаться с Таисией Чегодаевой — продуктовый / BI-аналитик и разработчик.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<header class="topbar">
-  <div class="topbar__row">
-    <a class="brand" href="index.html"><span class="brand__dot"></span>Т. Чегодаева</a>
+<header class="head">
+  <div class="head__row">
+    <a class="mono-mark" href="index.html">Т. Чегодаева <span class="paren">— портфолио</span></a>
     <nav class="nav" id="nav">
-      <a href="index.html" data-i18n="nav.work">Проекты</a>
-      <a href="about.html" data-i18n="nav.about">О себе</a>
-      <a href="contact.html" aria-current="page" data-i18n="nav.contact">Контакты</a>
+      <a href="index.html" data-i18n="nav.work">работы</a>
+      <a href="about.html" data-i18n="nav.about">профиль</a>
+      <a href="contact.html" aria-current="page" data-i18n="nav.contact">контакт</a>
     </nav>
-    <div class="tools">
-      <span class="clock" id="clock">MSK --:--:--</span>
-      <button class="pill-btn" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
-      <button class="pill-btn" id="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+    <div class="head__tools">
+      <button class="tbtn" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
+      <button class="tbtn" id="theme-btn" type="button" aria-label="Сменить тему">◐</button>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
     </div>
   </div>
@@ -29,28 +28,31 @@
 
 <main>
 
-  <section class="wrap hero">
-    <p class="eyebrow hero__eyebrow" data-i18n="nav.contact">Контакты</p>
-    <h1 class="display hero__title">
-      <span class="line" data-i18n="contact.h1a">Открыта</span>
-      <span class="line line--accent" data-i18n="contact.h1b">к проектам</span>
+  <section class="wrap cover">
+    <span class="ghost" aria-hidden="true" data-parallax="0.06">контакт</span>
+    <span class="kicker cover__kicker"><span class="paren">(03)</span> <span data-i18n="nav.contact">контакт</span></span>
+    <h1 class="display cover__title">
+      <span class="l" data-i18n="contact.t1">открыта</span>
+      <span class="l l--i" data-i18n="contact.t2">к проектам</span>
     </h1>
-    <p class="lead" style="margin-top:8px" data-i18n="contact.lead">
+    <p class="standfirst" data-i18n="contact.sf">
       Аналитика, BI, ETL, автоматизация отчётности, боты. Напишите удобным способом —
       отвечаю в течение дня.
     </p>
   </section>
 
+  <hr class="wrap rule">
+
   <section class="wrap section--tight">
-    <div class="contact-list">
-      <a href="mailto:taisiyachegodaeva@gmail.com"><span class="k">Email</span><span>taisiyachegodaeva@gmail.com</span><span class="arr">→</span></a>
-      <a href="https://t.me/taisechko" target="_blank" rel="noopener"><span class="k">Telegram</span><span>@taisechko</span><span class="arr">→</span></a>
-      <a href="tel:+79660382721"><span class="k" data-i18n="contact.phone">Телефон</span><span>+7 (966) 038-27-21</span><span class="arr">→</span></a>
-      <span class="crow"><span class="k" data-i18n="contact.geo">Гео</span><span data-i18n="contact.geo.v">Москва / удалённо · гибрид по договорённости</span><span class="arr"></span></span>
+    <div class="lines">
+      <a href="mailto:taisiyachegodaeva@gmail.com"><span class="k">email</span><span class="dots"></span><span class="v">taisiyachegodaeva@gmail.com</span></a>
+      <a href="https://t.me/taisechko" target="_blank" rel="noopener"><span class="k">telegram</span><span class="dots"></span><span class="v">@taisechko</span></a>
+      <a href="tel:+79660382721"><span class="k" data-i18n="contact.phone">телефон</span><span class="dots"></span><span class="v">+7 (966) 038-27-21</span></a>
+      <span class="row"><span class="k" data-i18n="contact.geo">гео</span><span class="dots"></span><span class="v" data-i18n="contact.geo.v">москва / удалённо · гибрид по договорённости</span></span>
     </div>
-    <p class="lead" style="margin-top:34px" data-i18n="contact.nda">
-      По проектам под NDA: на созвоне расскажу про задачи, стек, роль и результаты. Могу показать
-      обезличенные фрагменты дашбордов и код ботов.
+    <p class="standfirst" style="margin-top:clamp(32px,5vw,60px)" data-i18n="contact.nda">
+      По проектам под NDA — на созвоне расскажу про задачи, стек, роль и результаты.
+      Могу показать обезличенные фрагменты дашбордов и код ботов.
     </p>
   </section>
 
@@ -58,8 +60,8 @@
 
 <footer class="foot">
   <div class="wrap foot__row">
-    <span>© <span id="year">2026</span> Таисия Чегодаева</span>
-    <span class="mono" data-i18n="foot.tag">Аналитик · разработчик · Москва</span>
+    <span>© <span id="year">2026</span> таисия чегодаева</span>
+    <span data-i18n="foot.tag">аналитик · разработчик · москва</span>
     <a href="mailto:taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</a>
   </div>
 </footer>

@@ -1,4 +1,4 @@
-/* ui: mobile nav, theme toggle, Moscow clock, scroll reveal, marquee clone */
+/* ui: mobile nav, theme toggle, scroll reveal, ghost-word parallax */
 (function () {
   'use strict';
 
@@ -34,8 +34,7 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   function syncThemeLabel() {
-    if (!themeBtn) return;
-    themeBtn.textContent = currentTheme() === 'dark' ? '☀' : '☾';
+    if (themeBtn) themeBtn.textContent = currentTheme() === 'dark' ? '◑' : '◐';
   }
   syncThemeLabel();
   if (themeBtn) {
@@ -47,23 +46,7 @@
     });
   }
 
-  /* ---- Moscow clock ---- */
-  var clock = document.getElementById('clock');
-  if (clock) {
-    var fmt = new Intl.DateTimeFormat('ru-RU', {
-      timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false
-    });
-    var tick = function () { clock.textContent = 'MSK ' + fmt.format(new Date()); };
-    tick();
-    setInterval(tick, 1000);
-  }
-
-  /* ---- marquee: duplicate track content for seamless loop ---- */
-  document.querySelectorAll('.marquee__track > span').forEach(function (span) {
-    var clone = span.cloneNode(true);
-    clone.setAttribute('aria-hidden', 'true');
-    span.parentNode.appendChild(clone);
-  });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---- scroll reveal ---- */
   var items = document.querySelectorAll('.reveal');
@@ -77,11 +60,31 @@
         });
       }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
       items.forEach(function (el) { io.observe(el); });
-      // safety net
       setTimeout(function () { items.forEach(function (el) { el.classList.add('is-in'); }); }, 2200);
       document.addEventListener('visibilitychange', function () {
         if (!document.hidden) items.forEach(function (el) { el.classList.add('is-in'); });
       });
     }
+  }
+
+  /* ---- ghost-word parallax ---- */
+  var ghosts = Array.prototype.slice.call(document.querySelectorAll('[data-parallax]'));
+  if (ghosts.length && !reduceMotion) {
+    var ticking = false;
+    var onScroll = function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = window.pageYOffset || 0;
+        ghosts.forEach(function (g) {
+          var rate = parseFloat(g.getAttribute('data-parallax')) || 0.05;
+          var mid = g.parentElement.offsetTop;
+          g.style.transform = 'translate3d(0,' + ((y - mid) * rate).toFixed(1) + 'px,0)';
+        });
+        ticking = false;
+      });
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
   }
 })();
