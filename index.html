@@ -43,66 +43,90 @@
   <section id="works">
     <div class="wrap">
       <h2 class="shead"><span class="n">§</span><span data-i18n="work.head">Работы</span></h2>
-      <div class="cases">
+      <p class="works__hint" data-i18n="works.hint">наведи на папку → торчат листы с проектами · клик — подробнее</p>
 
-        <article class="case">
-          <span class="case__n">01</span>
-          <h3 class="case__t" data-i18n="c1.t">BI-отчётность: CRM + API → БД → дашборды</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c1.role">Полный цикл: источники через REST API, витрины в PostgreSQL / ClickHouse, унификация метрик, дашборды и регулярная отчётность для бизнес-команд. 2023–2026.</p>
-            <div class="case__preview"><span data-i18n="prev">превью — по запросу</span></div>
-            <div class="tags"><span class="tag">DataLens</span><span class="tag">Power BI</span><span class="tag">ETL</span><span class="tag">SQL</span><span class="tag">ClickHouse</span></div>
+      <div class="folders">
+        <article class="folder folder--silver" tabindex="0" aria-label="BI и данные — 3 проекта">
+          <span class="folder__clip" aria-hidden="true"></span>
+          <ul class="folder__sheets">
+            <li><button class="sheet" data-proj="p1"><b>01</b><span data-i18n="p1.t">CRM + API → дашборды</span></button></li>
+            <li><button class="sheet" data-proj="p2"><b>02</b><span data-i18n="p2.t">Прогулки · NDA</span></button></li>
+            <li><button class="sheet" data-proj="p6"><b>06</b><span data-i18n="p6.t">ETL · Airflow · SQL</span></button></li>
+          </ul>
+          <div class="folder__face">
+            <span class="folder__label" data-i18n="cat.bi">BI &amp; данные</span>
+            <span class="folder__meta" data-i18n="cat.bi.n">3 проекта</span>
           </div>
         </article>
 
-        <article class="case">
-          <span class="case__n">02</span>
-          <h3 class="case__t" data-i18n="c2.t">Приложение для прогулок · NDA</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c2.role">Аналитик и частично координатор: требования к функциональности и метрикам, согласование целей и показателей, постановка задач, контроль статуса.</p>
-            <div class="tags"><span class="tag">требования</span><span class="tag">метрики</span><span class="tag">координация</span></div>
+        <article class="folder folder--black" tabindex="0" aria-label="Боты — 2 проекта">
+          <span class="folder__clip" aria-hidden="true"></span>
+          <ul class="folder__sheets">
+            <li><button class="sheet" data-proj="p3"><b>03</b><span data-i18n="p3.t">Бот «Староста»</span></button></li>
+            <li><button class="sheet" data-proj="p4"><b>04</b><span data-i18n="p4.t">Новостной бот</span></button></li>
+          </ul>
+          <div class="folder__face">
+            <span class="folder__label" data-i18n="cat.bots">Боты</span>
+            <span class="folder__meta" data-i18n="cat.bots.n">2 проекта</span>
           </div>
         </article>
 
-        <article class="case">
-          <span class="case__n">03</span>
-          <h3 class="case__t" data-i18n="c3.t">Telegram-бот «Староста»</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c3.role">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Живые пользовательские сценарии, реальная аудитория — 33 человека.</p>
-            <div class="tags"><span class="tag">Python</span><span class="tag">Bot API</span><span class="tag">UX</span></div>
+        <article class="folder folder--leopard" tabindex="0" aria-label="Веб — 1 проект">
+          <span class="folder__clip" aria-hidden="true"></span>
+          <ul class="folder__sheets">
+            <li><button class="sheet" data-proj="p5"><b>05</b><span data-i18n="p5.t">Веб для стартапа</span></button></li>
+          </ul>
+          <div class="folder__face">
+            <span class="folder__label" data-i18n="cat.web">Веб</span>
+            <span class="folder__meta" data-i18n="cat.web.n">1 проект</span>
           </div>
         </article>
+      </div>
 
-        <article class="case">
-          <span class="case__n">04</span>
-          <h3 class="case__t" data-i18n="c4.t">Новостной бот с автопостингом</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c4.role">Пайплайн: парсинг источников → отбор релевантного → переформулировка нейромоделью → публикация в Telegram. Снижение ручной работы.</p>
-            <div class="tags"><span class="tag">парсинг</span><span class="tag">LLM</span><span class="tag">автоматизация</span></div>
-          </div>
-        </article>
-
-        <article class="case">
-          <span class="case__n">05</span>
-          <h3 class="case__t" data-i18n="c5.t">Веб-приложение для стартапа</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c5.role">Проектная разработка функциональности на JavaScript в рамках продуктовых задач стартапа.</p>
-            <div class="tags"><span class="tag">JavaScript</span><span class="tag">продукт</span></div>
-          </div>
-        </article>
-
-        <article class="case">
-          <span class="case__n">06</span>
-          <h3 class="case__t" data-i18n="c6.t">ETL на Airflow · EDA · SQL</h3>
-          <div class="case__body">
-            <p class="case__role" data-i18n="c6.role">Учебно-прикладное: автоматизированный сбор и подготовка данных на Apache Airflow, аналитика на Python, задачи по SQL и проектированию витрин.</p>
-            <div class="tags"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">SQL</span></div>
-          </div>
-        </article>
-
+      <div class="drawer" id="drawer" hidden aria-live="polite">
+        <button class="drawer__x" id="drawer-x" type="button" aria-label="Закрыть">×</button>
+        <span class="drawer__n" id="d-n">01</span>
+        <h3 class="drawer__t" id="d-t"></h3>
+        <p class="drawer__role" id="d-role"></p>
+        <div class="drawer__tags" id="d-tags"></div>
+        <div class="drawer__preview" id="d-prev"><span data-i18n="prev">превью — по запросу</span></div>
       </div>
     </div>
   </section>
+
+  <!-- project sources (hidden) -->
+  <div id="proj-src" hidden>
+    <div data-proj="p1" data-n="01">
+      <span data-i18n="p1.t">CRM + API → дашборды</span>
+      <p data-i18n="p1.role">Полный цикл: источники через REST API → витрины в PostgreSQL / ClickHouse → унификация метрик → дашборды и регулярная отчётность для бизнес-команд. Автообновление данных. 2023–2026.</p>
+      <em>DataLens|Power BI|ETL|SQL|ClickHouse</em>
+    </div>
+    <div data-proj="p2" data-n="02">
+      <span data-i18n="p2.t">Приложение для прогулок · NDA</span>
+      <p data-i18n="p2.role">Аналитик и частично координатор: требования к функциональности и метрикам, согласование целей и показателей, постановка задач команде, контроль статуса.</p>
+      <em>требования|метрики|координация|NDA</em>
+    </div>
+    <div data-proj="p3" data-n="03">
+      <span data-i18n="p3.t">Telegram-бот «Староста»</span>
+      <p data-i18n="p3.role">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Живые пользовательские сценарии, реальная аудитория — 33 человека.</p>
+      <em>Python|Bot API|UX</em>
+    </div>
+    <div data-proj="p4" data-n="04">
+      <span data-i18n="p4.t">Новостной бот с автопостингом</span>
+      <p data-i18n="p4.role">Пайплайн: парсинг источников → отбор релевантного → переформулировка нейромоделью → публикация в Telegram. Снижение ручной работы.</p>
+      <em>парсинг|LLM|автоматизация</em>
+    </div>
+    <div data-proj="p5" data-n="05">
+      <span data-i18n="p5.t">Веб-приложение для стартапа</span>
+      <p data-i18n="p5.role">Проектная разработка функциональности на JavaScript в рамках продуктовых задач стартапа.</p>
+      <em>JavaScript|продукт</em>
+    </div>
+    <div data-proj="p6" data-n="06">
+      <span data-i18n="p6.t">ETL на Airflow · EDA · SQL</span>
+      <p data-i18n="p6.role">Учебно-прикладное: автоматизированный сбор и подготовка данных на Apache Airflow, аналитика на Python (EDA, визуализация), задачи по SQL и проектированию витрин.</p>
+      <em>Airflow|Python|SQL|EDA</em>
+    </div>
+  </div>
 
   <!-- ABOUT — one fully graphite screen -->
   <section id="about" class="about grain">
