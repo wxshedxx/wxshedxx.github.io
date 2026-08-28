@@ -2,313 +2,170 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ТАИСИЯ OS</title>
-<meta name="description" content="Портфолио Таисии Чегодаевой — BI / продуктовый аналитик и разработчик — в виде рабочего стола: работы, профиль, контакты.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ТАИСИЯ ЧЕГОДАЕВА</title>
+<meta name="description" content="Таисия Чегодаева — BI-аналитик и разработчик. Дашборды, ETL, системный анализ, Telegram-боты, веб.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
 
-<!-- icon symbol library -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <g id="g-folder">
-      <path d="M3 10c0-2.2 1.8-4 4-4h12l4 4h22c2.2 0 4 1.8 4 4v22c0 2.2-1.8 4-4 4H7c-2.2 0-4-1.8-4-4V10z" fill="currentColor"/>
-      <path d="M3 16h46v20c0 2.2-1.8 4-4 4H7c-2.2 0-4-1.8-4-4V16z" fill="#fff" fill-opacity="0.20"/>
-    </g>
-    <g id="g-page">
-      <path d="M12 4h20l8 8v26c0 1.7-1.3 3-3 3H12c-1.7 0-3-1.3-3-3V7c0-1.7 1.3-3 3-3z" fill="currentColor"/>
-      <path d="M32 4l8 8h-8V4z" fill="#fff" fill-opacity="0.35"/>
-      <g fill="#fff" fill-opacity="0.92"><rect x="15" y="18" width="18" height="2.4" rx="1.2"/><rect x="15" y="24" width="18" height="2.4" rx="1.2"/><rect x="15" y="30" width="12" height="2.4" rx="1.2"/></g>
-    </g>
-
-    <symbol id="sym-works" viewBox="0 0 52 44"><use href="#g-folder"/><g fill="#fff"><rect x="17" y="27" width="4.5" height="8" rx="1"/><rect x="24" y="22" width="4.5" height="13" rx="1"/><rect x="31" y="25" width="4.5" height="10" rx="1"/></g></symbol>
-    <symbol id="sym-profile" viewBox="0 0 52 44"><use href="#g-folder"/><g fill="#fff"><circle cx="26" cy="24" r="4.2"/><path d="M17.5 36c0-5 3.8-8 8.5-8s8.5 3 8.5 8z"/></g></symbol>
-    <symbol id="sym-contact" viewBox="0 0 52 44"><use href="#g-folder"/><g fill="none" stroke="#fff" stroke-width="2.4"><rect x="16" y="21" width="20" height="14" rx="2"/><path d="M16.5 23.5 26 30l9.5-6.5"/></g></symbol>
-    <symbol id="sym-resume" viewBox="0 0 52 44"><g style="color:var(--i-sun)"><use href="#g-page"/></g></symbol>
-    <symbol id="sym-readme" viewBox="0 0 52 44"><g style="color:var(--i-slate,#8A8A93)"><use href="#g-page"/></g></symbol>
-    <symbol id="sym-bot" viewBox="0 0 52 44"><use href="#g-folder"/><g fill="#fff"><rect x="16" y="20" width="20" height="13" rx="3"/><path d="M22 33h4l-2 4z"/></g><g fill="currentColor"><circle cx="22" cy="26.5" r="1.8"/><circle cx="30" cy="26.5" r="1.8"/></g></symbol>
-    <symbol id="sym-web" viewBox="0 0 52 44"><use href="#g-folder"/><rect x="15" y="19" width="22" height="16" rx="2" fill="#fff"/><path d="M15 24h22" stroke="currentColor" stroke-width="2"/><g fill="currentColor"><circle cx="18.5" cy="21.5" r="1"/><circle cx="21.5" cy="21.5" r="1"/></g></symbol>
-    <symbol id="sym-edu" viewBox="0 0 52 44"><use href="#g-folder"/><g fill="#fff"><path d="M26 20l13 5-13 5-13-5z"/><path d="M20 28.5V34c0 1.6 12 1.6 12 0v-5.5" fill="none" stroke="#fff" stroke-width="2"/></g></symbol>
-    <symbol id="sym-sys" viewBox="0 0 52 44"><rect x="6" y="7" width="40" height="30" rx="4" fill="currentColor"/><path d="M15 30a11 11 0 0 1 22 0" fill="none" stroke="#fff" stroke-width="3"/><path d="M26 30l7-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
-    <symbol id="sym-term" viewBox="0 0 52 44"><rect x="5" y="7" width="42" height="30" rx="4" fill="currentColor"/><path d="M14 17l7 6-7 6" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 30h11" stroke="#fff" stroke-width="3" stroke-linecap="round"/></symbol>
-  </defs>
-</svg>
-
-<!-- BOOT -->
-<div id="boot">
-  <div class="boot__logo">ТАИСИЯ<b>_</b>OS</div>
-  <div class="boot__bar"><div class="boot__fill" id="boot-fill"></div></div>
-  <div class="boot__txt" id="boot-txt">загрузка системы…</div>
-  <button class="boot__skip" id="boot-skip" type="button">пропустить</button>
-</div>
-
-<!-- MENU BAR -->
-<div id="menubar">
-  <button class="mb__logo" id="mb-logo" type="button"><span class="dot"></span> ТАИСИЯ OS</button>
-  <span class="mb__item" data-i18n="mb.file">Файл</span>
-  <span class="mb__item" data-i18n="mb.edit">Правка</span>
-  <span class="mb__item" data-i18n="mb.view">Вид</span>
-  <span class="mb__spacer"></span>
-  <button class="mb__btn" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
-  <button class="mb__btn" id="theme-btn" type="button" aria-label="Сменить тему">☾</button>
-  <span class="mb__clock" id="clock">00:00</span>
-</div>
-
-<!-- DESKTOP -->
-<main id="desktop">
-  <div id="icons">
-    <button class="icon" data-open="works" style="color:var(--i-blue)">
-      <svg class="icon__art"><use href="#sym-works"/></svg>
-      <span class="icon__name" data-i18n="ic.works">Работы</span>
-    </button>
-    <button class="icon" data-open="profile" style="color:var(--i-mint)">
-      <svg class="icon__art"><use href="#sym-profile"/></svg>
-      <span class="icon__name" data-i18n="ic.profile">О себе</span>
-    </button>
-    <button class="icon" data-open="contact" style="color:var(--i-coral)">
-      <svg class="icon__art"><use href="#sym-contact"/></svg>
-      <span class="icon__name" data-i18n="ic.contact">Контакты</span>
-    </button>
-    <button class="icon" data-open="resume">
-      <svg class="icon__art"><use href="#sym-resume"/></svg>
-      <span class="icon__name">резюме.pdf</span>
-    </button>
-    <button class="icon" data-open="readme">
-      <svg class="icon__art"><use href="#sym-readme"/></svg>
-      <span class="icon__name">readme.txt</span>
-    </button>
+<header class="bar">
+  <div class="bar__in">
+    <span class="bar__mark">Таисия Чегодаева</span>
+    <span class="bar__sep">/</span>
+    <span class="bar__role" data-i18n="bar.role">BI-аналитик · разработчик</span>
+    <nav class="bar__nav">
+      <a href="#works" data-i18n="nav.work">работы</a>
+      <a href="#about" data-i18n="nav.about">о себе</a>
+      <a href="#contact" data-i18n="nav.contact">контакт</a>
+      <button class="bar__lang" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
+    </nav>
   </div>
+</header>
 
-  <aside class="widget" id="widget-sys" aria-label="Система">
-    <div class="widget__h"><b data-i18n="w.title">Система</b><span data-i18n="w.status">онлайн</span></div>
-    <div class="meter">
-      <div class="meter__top"><span data-i18n="w.m1">опыт в аналитике</span><b>с 2023</b></div>
-      <div class="meter__track"><div class="meter__fill" data-w="72"></div></div>
+<main>
+
+  <!-- HERO -->
+  <section class="hero grain">
+    <div class="wrap">
+      <h1 class="hero__name">
+        <span class="l">Таисия</span>
+        <span class="l l--2">Чегодаева</span>
+      </h1>
+      <p class="hero__line" data-i18n="hero.line">
+        <b>BI-аналитик</b> · дашборды · ETL · системный анализ · боты и веб
+      </p>
     </div>
-    <div class="meter">
-      <div class="meter__top"><span data-i18n="w.m2">боты в проде</span><b>3</b></div>
-      <div class="meter__track"><div class="meter__fill acc-2" data-w="60"></div></div>
+  </section>
+
+  <!-- WORKS -->
+  <section id="works">
+    <div class="wrap">
+      <h2 class="shead"><span class="n">§</span><span data-i18n="work.head">Работы</span></h2>
+      <div class="cases">
+
+        <article class="case">
+          <span class="case__n">01</span>
+          <h3 class="case__t" data-i18n="c1.t">BI-отчётность: CRM + API → БД → дашборды</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c1.role">Полный цикл: источники через REST API, витрины в PostgreSQL / ClickHouse, унификация метрик, дашборды и регулярная отчётность для бизнес-команд. 2023–2026.</p>
+            <div class="case__preview"><span data-i18n="prev">превью — по запросу</span></div>
+            <div class="tags"><span class="tag">DataLens</span><span class="tag">Power BI</span><span class="tag">ETL</span><span class="tag">SQL</span><span class="tag">ClickHouse</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <span class="case__n">02</span>
+          <h3 class="case__t" data-i18n="c2.t">Приложение для прогулок · NDA</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c2.role">Аналитик и частично координатор: требования к функциональности и метрикам, согласование целей и показателей, постановка задач, контроль статуса.</p>
+            <div class="tags"><span class="tag">требования</span><span class="tag">метрики</span><span class="tag">координация</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <span class="case__n">03</span>
+          <h3 class="case__t" data-i18n="c3.t">Telegram-бот «Староста»</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c3.role">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Живые пользовательские сценарии, реальная аудитория — 33 человека.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Bot API</span><span class="tag">UX</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <span class="case__n">04</span>
+          <h3 class="case__t" data-i18n="c4.t">Новостной бот с автопостингом</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c4.role">Пайплайн: парсинг источников → отбор релевантного → переформулировка нейромоделью → публикация в Telegram. Снижение ручной работы.</p>
+            <div class="tags"><span class="tag">парсинг</span><span class="tag">LLM</span><span class="tag">автоматизация</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <span class="case__n">05</span>
+          <h3 class="case__t" data-i18n="c5.t">Веб-приложение для стартапа</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c5.role">Проектная разработка функциональности на JavaScript в рамках продуктовых задач стартапа.</p>
+            <div class="tags"><span class="tag">JavaScript</span><span class="tag">продукт</span></div>
+          </div>
+        </article>
+
+        <article class="case">
+          <span class="case__n">06</span>
+          <h3 class="case__t" data-i18n="c6.t">ETL на Airflow · EDA · SQL</h3>
+          <div class="case__body">
+            <p class="case__role" data-i18n="c6.role">Учебно-прикладное: автоматизированный сбор и подготовка данных на Apache Airflow, аналитика на Python, задачи по SQL и проектированию витрин.</p>
+            <div class="tags"><span class="tag">Airflow</span><span class="tag">Python</span><span class="tag">SQL</span></div>
+          </div>
+        </article>
+
+      </div>
     </div>
-    <div class="meter">
-      <div class="meter__top"><span data-i18n="w.m3">bi-платформы</span><b>5+</b></div>
-      <div class="meter__track"><div class="meter__fill acc-3" data-w="84"></div></div>
+  </section>
+
+  <!-- ABOUT — one fully graphite screen -->
+  <section id="about" class="about grain">
+    <div class="wrap">
+      <h2 class="shead"><span class="n">§</span><span data-i18n="about.head">О себе</span></h2>
+      <div class="about__cols">
+        <div class="about__text">
+          <p data-i18n="about.p1"><b>Собираю BI-отчётность с нуля</b> — от качества данных и метрик до дашбордов в DataLens и Power BI.</p>
+          <p data-i18n="about.p2">Тяну весь цикл: интеграции и API, витрины в ClickHouse и PostgreSQL, автоматизация обновления данных, работа со стейкхолдерами.</p>
+          <p data-i18n="about.p3">Пишу то, что данные порождает: Telegram-боты на Python, веб на JavaScript, сайты на Tilda.</p>
+          <p data-i18n="about.p4">Часть проектов под NDA — задачи, стек и результаты обсуждаю лично.</p>
+        </div>
+        <div class="about__meta">
+          <h3 data-i18n="about.stackh">Стек</h3>
+          <ul class="about__list">
+            <li>SQL</li><li>Python</li><li>pandas</li><li>DataLens</li><li>Power BI</li><li>ClickHouse</li><li>PostgreSQL</li><li>Airflow</li><li>REST API</li><li>BPMN/UML</li><li>JavaScript</li><li>Tilda</li><li>Git</li>
+          </ul>
+          <h3 data-i18n="about.eduh">Образование · сертификаты</h3>
+          <ul class="about__edu">
+            <li><b>Yandex Cloud — DataLens</b><span data-i18n="edu1">сертификат, 21.02.2026</span></li>
+            <li><b>Яндекс — «Статистика и А/Б тесты»</b><span data-i18n="edu2">курс</span></li>
+            <li><b>РЭУ им. Г. В. Плеханова</b><span data-i18n="edu3">информатика и вычислительная техника</span></li>
+            <li><b data-i18n="edu4b">Школа Иннотех — системный аналитик</b><span data-i18n="edu4">обучение и отбор</span></li>
+          </ul>
+        </div>
+      </div>
     </div>
-    <div class="meter">
-      <div class="meter__top"><span data-i18n="w.m4">загрузка проектами</span><b data-i18n="w.m4v">открыта</b></div>
-      <div class="meter__track"><div class="meter__fill acc-4" data-w="45"></div></div>
+  </section>
+
+  <!-- CONTACT — the single rose -->
+  <section id="contact" class="contact grain">
+    <div class="wrap">
+      <h2 class="contact__h" data-i18n="contact.head">Контакт</h2>
+      <div class="contact__list">
+        <div class="contact__row">
+          <span class="k">email</span>
+          <button type="button" data-copy="taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</button>
+        </div>
+        <div class="contact__row">
+          <span class="k">telegram</span>
+          <a href="https://t.me/taisechko" target="_blank" rel="noopener">@taisechko</a>
+        </div>
+        <div class="contact__row">
+          <span class="k" data-i18n="contact.phone">телефон</span>
+          <a href="tel:+79660382721">+7 (966) 038-27-21</a>
+        </div>
+        <div class="contact__row">
+          <span class="k" data-i18n="contact.geo">гео</span>
+          <span data-i18n="contact.geov">Москва / удалённо</span>
+        </div>
+      </div>
     </div>
-  </aside>
+  </section>
+
 </main>
 
-<!-- DOCK -->
-<nav id="dock" aria-label="Док">
-  <button class="dock__item" data-open="works" data-label="Работы" style="color:var(--i-blue)"><svg><use href="#sym-works"/></svg></button>
-  <button class="dock__item" data-open="profile" data-label="О себе" style="color:var(--i-mint)"><svg><use href="#sym-profile"/></svg></button>
-  <button class="dock__item" data-open="contact" data-label="Контакты" style="color:var(--i-coral)"><svg><use href="#sym-contact"/></svg></button>
-  <button class="dock__item" data-open="resume" data-label="Резюме"><svg><use href="#sym-resume"/></svg></button>
-  <span class="dock__sep"></span>
-  <button class="dock__item" id="dock-sys" data-label="Система" style="color:var(--i-slate,#8A8A93)"><svg><use href="#sym-sys"/></svg></button>
-  <button class="dock__item" data-open="terminal" data-label="Терминал" style="color:var(--ink-2)"><svg><use href="#sym-term"/></svg></button>
-</nav>
-
-<!-- CONTEXT MENU -->
-<div id="ctx" role="menu">
-  <button data-ctx="works" role="menuitem" data-i18n="ctx.works">Открыть «Работы»</button>
-  <button data-ctx="readme" role="menuitem" data-i18n="ctx.readme">Открыть readme.txt</button>
-  <hr>
-  <button data-ctx="wall" role="menuitem" data-i18n="ctx.wall">Сменить обои</button>
-  <button data-ctx="about" role="menuitem" data-i18n="ctx.about">О системе</button>
-</div>
-
-<!-- ============ WINDOW SOURCES ============ -->
-<div id="win-src" hidden>
-
-  <section data-win="readme" data-title="readme.txt" data-w="400">
-    <div class="doc" style="max-width:none">
-      <p class="mono" style="color:var(--ink-2);font-size:12.5px;line-height:1.7" data-i18n="readme.body">// привет. это мой рабочий стол.<br><br>здесь мои работы, профиль и контакты — как папки и файлы. дважды кликни по иконке или нажми на неё в доке. окна можно перетаскивать за шапку.<br><br>— таисия, BI / продуктовый аналитик + разработчик</p>
-    </div>
-  </section>
-
-  <section data-win="works" data-title="Работы" data-w="640" data-h="480">
-    <div class="finder-wrap" style="height:100%">
-      <div class="finder">
-        <div class="finder__side">
-          <h5 data-i18n="fs.fav">Категории</h5>
-          <button class="on" data-cat="all"><span class="sw" style="background:var(--ink-3)"></span><span data-i18n="fs.all">Все</span></button>
-          <button data-cat="bi"><span class="sw" style="background:var(--i-blue)"></span><span data-i18n="fs.bi">BI-отчётность</span></button>
-          <button data-cat="bots"><span class="sw" style="background:var(--i-mint)"></span><span data-i18n="fs.bots">Боты</span></button>
-          <button data-cat="web"><span class="sw" style="background:var(--i-coral)"></span><span data-i18n="fs.web">Веб</span></button>
-          <button data-cat="edu"><span class="sw" style="background:var(--i-sun)"></span><span data-i18n="fs.edu">Учебное</span></button>
-        </div>
-        <div class="finder__main" id="finder-main">
-          <button class="file" data-cat="bi" data-open="p1" style="color:var(--i-blue)">
-            <svg class="file__art"><use href="#sym-works"/></svg>
-            <span class="file__name" data-i18n="p1.file">BI-отчётность</span>
-            <span class="file__meta">DASHBOARD · 2023</span>
-          </button>
-          <button class="file" data-cat="bi" data-open="p2" style="color:var(--i-blue)">
-            <svg class="file__art"><use href="#sym-works"/></svg>
-            <span class="file__name" data-i18n="p2.file">Прогулки · NDA</span>
-            <span class="file__meta">ANALYTICS · NDA</span>
-          </button>
-          <button class="file" data-cat="bots" data-open="p3" style="color:var(--i-mint)">
-            <svg class="file__art"><use href="#sym-bot"/></svg>
-            <span class="file__name" data-i18n="p3.file">Бот «Староста»</span>
-            <span class="file__meta">PYTHON · 33 USR</span>
-          </button>
-          <button class="file" data-cat="bots" data-open="p4" style="color:var(--i-mint)">
-            <svg class="file__art"><use href="#sym-bot"/></svg>
-            <span class="file__name" data-i18n="p4.file">Новостной бот</span>
-            <span class="file__meta">PYTHON · LLM</span>
-          </button>
-          <button class="file" data-cat="web" data-open="p5" style="color:var(--i-coral)">
-            <svg class="file__art"><use href="#sym-web"/></svg>
-            <span class="file__name" data-i18n="p5.file">Веб для стартапа</span>
-            <span class="file__meta">JAVASCRIPT</span>
-          </button>
-          <button class="file" data-cat="edu" data-open="p6" style="color:var(--i-sun)">
-            <svg class="file__art"><use href="#sym-edu"/></svg>
-            <span class="file__name" data-i18n="p6.file">ETL · EDA · SQL</span>
-            <span class="file__meta">STUDY</span>
-          </button>
-        </div>
-      </div>
-      <div class="finder-bar"><span id="finder-count">6</span>&nbsp;<span data-i18n="fs.items">объектов</span> · <span data-i18n="fs.avail">открыта к проектам</span></div>
-    </div>
-  </section>
-
-  <section data-win="p1" data-title="BI-отчётность" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// BI-отчётность</p>
-      <h2 data-i18n="p1.name">CRM + API → БД → дашборды</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p1.role">роль: аналитик · полный цикл · 2023–2026</p>
-      <p data-i18n="p1.desc">Источники (CRM, сервисы) через REST API → загрузка в PostgreSQL / ClickHouse → витрины, унификация метрик, дашборды и регулярная отчётность для бизнес-команд. Автообновление данных.</p>
-      <div class="chips"><span class="chip">DataLens</span><span class="chip">Power BI</span><span class="chip">ETL</span><span class="chip">SQL</span><span class="chip">ClickHouse</span></div>
-    </div>
-  </section>
-  <section data-win="p2" data-title="Прогулки · NDA" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// приложение · NDA</p>
-      <h2 data-i18n="p2.name">Приложение для прогулок</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p2.role">роль: аналитик / координатор (частично)</p>
-      <p data-i18n="p2.desc">Сбор требований к функциональности и метрикам, согласование целей и показателей, постановка задач команде, контроль статуса. Детали — на созвоне.</p>
-      <div class="chips"><span class="chip">требования</span><span class="chip">метрики</span><span class="chip">координация</span></div>
-    </div>
-  </section>
-  <section data-win="p3" data-title="Бот «Староста»" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// telegram-бот</p>
-      <h2 data-i18n="p3.name">Бот «Староста»</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p3.role">роль: разработка · продукт · 33 пользователя</p>
-      <p data-i18n="p3.desc">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Живые пользовательские сценарии на реальной аудитории.</p>
-      <div class="chips"><span class="chip">Python</span><span class="chip">Bot API</span><span class="chip">UX</span></div>
-    </div>
-  </section>
-  <section data-win="p4" data-title="Новостной бот" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// telegram-бот</p>
-      <h2 data-i18n="p4.name">Новостной бот с автопостингом</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p4.role">роль: разработка · автоматизация</p>
-      <p data-i18n="p4.desc">Пайплайн: парсинг источников → отбор релевантного → переформулировка под шаблон нейромоделью → публикация в Telegram. Фокус — снижение ручной работы.</p>
-      <div class="chips"><span class="chip">парсинг</span><span class="chip">LLM</span><span class="chip">автоматизация</span></div>
-    </div>
-  </section>
-  <section data-win="p5" data-title="Веб для стартапа" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// веб-приложение</p>
-      <h2 data-i18n="p5.name">Веб-приложение для стартапа</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p5.role">роль: разработка (проектная)</p>
-      <p data-i18n="p5.desc">Реализация функциональности на JavaScript в рамках продуктовых задач стартапа.</p>
-      <div class="chips"><span class="chip">JavaScript</span><span class="chip">продукт</span></div>
-    </div>
-  </section>
-  <section data-win="p6" data-title="ETL · EDA · SQL" data-w="460">
-    <div class="doc">
-      <p class="eyebrow">// учебно-прикладное</p>
-      <h2 data-i18n="p6.name">ETL на Airflow, EDA, SQL</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:14px" data-i18n="p6.role">роль: практика · много проектов</p>
-      <p data-i18n="p6.desc">Автоматизированный сбор и подготовка данных для визуализации на Apache Airflow; аналитика на Python (EDA, визуализация); задачи по SQL и проектированию витрин.</p>
-      <div class="chips"><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">SQL</span></div>
-    </div>
-  </section>
-
-  <section data-win="profile" data-title="о-себе — Заметки" data-w="520" data-h="520">
-    <div class="doc">
-      <p class="eyebrow">// профиль</p>
-      <h2>Таисия Чегодаева</h2>
-      <p class="mono" style="font-size:12px;color:var(--ink-3);margin-bottom:16px" data-i18n="pr.tag">BI / продуктовый аналитик + разработчик · Москва / удалённо</p>
-      <p data-i18n="pr.p1"><b>Помогаю продукту и бизнесу принимать решения на основе данных</b> — от сбора и контроля качества до метрик и дашбордов.</p>
-      <p data-i18n="pr.p2">Работала с продуктовыми и операционными метриками: KPI, воронки, конверсии, эффективность процессов, финансовые показатели. Согласовывала определения и логику расчётов со стейкхолдерами.</p>
-      <p data-i18n="pr.p3">Опыт интеграций: CRM и внешние системы через API → загрузка в БД → витрины и BI. Автоматизирую регулярную отчётность.</p>
-      <p data-i18n="pr.p4">Помимо аналитики — разрабатываю: Telegram-боты на Python, веб-приложения на JavaScript, сайты на Tilda. Это помогает говорить с командой на одном языке и самой закрывать задачи по данным.</p>
-      <p data-i18n="pr.p5">Часть проектов под NDA — задачи, стек и результаты готова обсудить лично.</p>
-      <hr>
-      <h3 data-i18n="pr.exp">Опыт</h3>
-      <div class="kv">
-        <div class="kv__row"><div class="kv__k">2023 — <span data-i18n="pr.now">сейчас</span></div><div class="kv__v"><h4 data-i18n="pr.exp1h">Фриланс / проектная работа — продуктовый / BI-аналитик</h4><p data-i18n="pr.exp1p">Требования к метрикам · данные из CRM через API · витрины в PostgreSQL / MySQL / ClickHouse · дашборды в DataLens, Power BI, Excel · автоматизация обновления · стейкхолдеры · координация небольших команд.</p></div></div>
-      </div>
-      <h3 data-i18n="pr.edu">Образование · сертификаты</h3>
-      <div class="kv">
-        <div class="kv__row"><div class="kv__k">2026</div><div class="kv__v"><h4>Yandex Cloud — DataLens</h4><p data-i18n="pr.edu1">сертификат «анализ и визуализация данных», 21.02.2026</p></div></div>
-        <div class="kv__row"><div class="kv__k" data-i18n="pr.courses">курсы</div><div class="kv__v"><h4>Яндекс — «Статистика и А/Б тесты»</h4><p data-i18n="pr.edu2">мат. аппарат для интерпретации метрик</p></div></div>
-        <div class="kv__row"><div class="kv__k">—</div><div class="kv__v"><h4>РЭУ им. Г. В. Плеханова</h4><p data-i18n="pr.edu3">информатика и вычислительная техника</p></div></div>
-        <div class="kv__row"><div class="kv__k">—</div><div class="kv__v"><h4 data-i18n="pr.edu4h">Школа Иннотех — системный аналитик</h4><p data-i18n="pr.edu4p">обучение и отбор</p></div></div>
-      </div>
-      <h3 data-i18n="pr.stack">Стек</h3>
-      <div class="chips">
-        <span class="chip">SQL</span><span class="chip">PostgreSQL</span><span class="chip">ClickHouse</span><span class="chip">Python</span><span class="chip">pandas</span><span class="chip">DataLens</span><span class="chip">Power BI</span><span class="chip">Airflow</span><span class="chip">REST API</span><span class="chip">BPMN/UML</span><span class="chip">JavaScript</span><span class="chip">Tilda</span><span class="chip">Git</span>
-      </div>
-    </div>
-  </section>
-
-  <section data-win="contact" data-title="Контакты" data-w="440">
-    <div class="doc">
-      <p class="eyebrow">// контакт</p>
-      <h2 data-i18n="ct.h">Связаться</h2>
-      <p data-i18n="ct.sub">Аналитика, BI, ETL, автоматизация отчётности, боты. Отвечаю в течение дня.</p>
-      <div class="kv" style="margin-top:14px">
-        <div class="kv__row"><div class="kv__k">email</div><div class="kv__v"><a href="mailto:taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</a></div></div>
-        <div class="kv__row"><div class="kv__k">telegram</div><div class="kv__v"><a href="https://t.me/taisechko" target="_blank" rel="noopener">@taisechko</a></div></div>
-        <div class="kv__row"><div class="kv__k" data-i18n="ct.phone">телефон</div><div class="kv__v"><a href="tel:+79660382721">+7 (966) 038-27-21</a></div></div>
-        <div class="kv__row"><div class="kv__k" data-i18n="ct.geo">гео</div><div class="kv__v" data-i18n="ct.geov">Москва / удалённо · гибрид по договорённости</div></div>
-      </div>
-      <p style="margin-top:16px;font-size:12.5px" data-i18n="ct.nda">По NDA-проектам на созвоне расскажу про задачи, стек и результаты. Могу показать обезличенные фрагменты дашбордов и код ботов.</p>
-    </div>
-  </section>
-
-  <section data-win="resume" data-title="резюме — Просмотр" data-w="440">
-    <div class="doc">
-      <p class="eyebrow">// резюме · продуктовая аналитика</p>
-      <h2 data-i18n="rs.h">Резюме</h2>
-      <p data-i18n="rs.sub">Продуктовый аналитик — SQL · Python · BI · метрики.</p>
-      <div class="kv" style="margin-top:12px">
-        <div class="kv__row"><div class="kv__k" data-i18n="rs.k1">формат</div><div class="kv__v" data-i18n="rs.v1">1 страница, PDF</div></div>
-        <div class="kv__row"><div class="kv__k" data-i18n="rs.k2">опыт</div><div class="kv__v" data-i18n="rs.v2">фриланс / проектная работа с 2023</div></div>
-        <div class="kv__row"><div class="kv__k" data-i18n="rs.k3">языки</div><div class="kv__v">Русский · English B1</div></div>
-      </div>
-      <p style="margin-top:16px"><a href="mailto:taisiyachegodaeva@gmail.com?subject=Резюме" data-i18n="rs.req">Запросить PDF по почте →</a></p>
-    </div>
-  </section>
-
-  <section data-win="terminal" data-title="taisiya@os — терминал" data-w="480" data-h="320">
-    <div id="term" style="height:100%"></div>
-  </section>
-
-  <section data-win="about" data-title="О системе" data-w="360">
-    <div class="doc" style="text-align:center;max-width:none">
-      <svg style="width:56px;height:48px;margin:6px auto 12px;color:var(--sel)"><use href="#sym-sys"/></svg>
-      <h2 style="font-size:16px">ТАИСИЯ OS</h2>
-      <p class="mono" style="font-size:12px" data-i18n="ab.v">версия 2026.4 · «рабочий стол»</p>
-      <p style="font-size:12.5px" data-i18n="ab.d">Портфолио: BI / продуктовый аналитик + разработчик.<br>Сборка: HTML · CSS · JS, без фреймворков.</p>
-      <p class="mono" style="font-size:11px;color:var(--ink-3)">© <span id="year">2026</span> Таисия Чегодаева</p>
-    </div>
-  </section>
-
-</div>
+<footer class="foot wrap">
+  <span>© <span id="year">2026</span> Таисия Чегодаева</span>
+  <span data-i18n="foot.tag">Выстиранный чёрный · молоко · пыльная роза</span>
+  <span>BI · ETL · боты</span>
+</footer>
 
 <script src="js/i18n.js"></script>
-<script src="js/os.js"></script>
+<script src="js/main.js"></script>
 </body>
 </html>
