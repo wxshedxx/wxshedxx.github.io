@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты — Таисия Чегодаева</title>
+<meta name="description" content="Связаться с Таисией Чегодаевой — продуктовый / BI-аналитик и разработчик.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__row">
+    <a class="brand" href="index.html"><span class="brand__dot"></span>Т. Чегодаева</a>
+    <nav class="nav" id="nav">
+      <a href="index.html" data-i18n="nav.work">Проекты</a>
+      <a href="about.html" data-i18n="nav.about">О себе</a>
+      <a href="contact.html" aria-current="page" data-i18n="nav.contact">Контакты</a>
+    </nav>
+    <div class="tools">
+      <span class="clock" id="clock">MSK --:--:--</span>
+      <button class="pill-btn" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
+      <button class="pill-btn" id="theme-btn" type="button" aria-label="Сменить тему">☾</button>
+      <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="wrap hero">
+    <p class="eyebrow hero__eyebrow" data-i18n="nav.contact">Контакты</p>
+    <h1 class="display hero__title">
+      <span class="line" data-i18n="contact.h1a">Открыта</span>
+      <span class="line line--accent" data-i18n="contact.h1b">к проектам</span>
+    </h1>
+    <p class="lead" style="margin-top:8px" data-i18n="contact.lead">
+      Аналитика, BI, ETL, автоматизация отчётности, боты. Напишите удобным способом —
+      отвечаю в течение дня.
+    </p>
+  </section>
+
+  <section class="wrap section--tight">
+    <div class="contact-list">
+      <a href="mailto:taisiyachegodaeva@gmail.com"><span class="k">Email</span><span>taisiyachegodaeva@gmail.com</span><span class="arr">→</span></a>
+      <a href="https://t.me/taisechko" target="_blank" rel="noopener"><span class="k">Telegram</span><span>@taisechko</span><span class="arr">→</span></a>
+      <a href="tel:+79660382721"><span class="k" data-i18n="contact.phone">Телефон</span><span>+7 (966) 038-27-21</span><span class="arr">→</span></a>
+      <span class="crow"><span class="k" data-i18n="contact.geo">Гео</span><span data-i18n="contact.geo.v">Москва / удалённо · гибрид по договорённости</span><span class="arr"></span></span>
+    </div>
+    <p class="lead" style="margin-top:34px" data-i18n="contact.nda">
+      По проектам под NDA: на созвоне расскажу про задачи, стек, роль и результаты. Могу показать
+      обезличенные фрагменты дашбордов и код ботов.
+    </p>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__row">
+    <span>© <span id="year">2026</span> Таисия Чегодаева</span>
+    <span class="mono" data-i18n="foot.tag">Аналитик · разработчик · Москва</span>
+    <a href="mailto:taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</a>
+  </div>
+</footer>
+
+<script src="js/i18n.js"></script>
+<script src="js/site.js"></script>
+<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
