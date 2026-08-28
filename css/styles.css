@@ -155,8 +155,16 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 
 /* ===== FOLDERS (работы — kept from earlier) ===== */
 .works-line { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); padding-block: 4px clamp(46px,6vw,74px); }
-.folders { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 3vw, 38px); padding-bottom: clamp(30px, 4vw, 48px); }
+.folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(18px, 3vw, 40px); padding-bottom: clamp(30px, 4vw, 48px); }
 .folder { position: relative; padding-top: 66px; outline-offset: 4px; }
+.folder__cap { margin-top: 10px; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
+/* photo-cutout folder: drop a transparent PNG in as .folder__pic and the
+   CSS face (border/texture/tab) steps aside. Missing file → img self-removes → CSS face. */
+.folder__pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
+.folder__face:has(.folder__pic) { border: 0; background: transparent !important; padding: 0; overflow: visible; }
+.folder__face:has(.folder__pic)::before, .folder__face:has(.folder__pic)::after { display: none; }
+.folder:has(.folder__pic) .folder__clip { display: none; }
+.folder__face:has(.folder__pic) .folder__label { position: absolute; left: 8%; bottom: 12%; z-index: 2; color: var(--wash); }
 .folder__sheets { position: absolute; left: 6%; right: 6%; top: 28px; height: 0; z-index: 1; list-style: none; }
 .sheet {
   position: absolute; left: 50%; top: 0; width: 86%; transform-origin: 50% 100%;
@@ -256,6 +264,27 @@ body[data-page="case"] { background: var(--white); }
 .sk-pad button:hover { background: var(--wash); color: var(--pink); }
 .sk-note { margin-top: 22px; font-family: var(--f-mono); font-size: var(--fs-xs); line-height: 1.7; letter-spacing: .03em; text-transform: uppercase; color: var(--graphite); max-width: 46ch; }
 .sk-note a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- sudoku polish ---- */
+.sk-cell.same { background: #E8DDDF; }
+.sk-cell.sel.same { background: var(--pink); }
+.sk-pad button.used { opacity: .32; }
+.sk-promo { margin-top: 16px; border: 1.5px dashed var(--wash); padding: 12px 14px; font-family: var(--f-mono); font-size: var(--fs-xs); line-height: 1.7; letter-spacing: .04em; text-transform: uppercase; }
+.sk-promo b { font-family: var(--f-display); font-weight: 800; }
+.sk-promo a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---- moodboard page ---- */
+body[data-page="moodboard"] { background: var(--milk); }
+.mb-lede { font-size: var(--fs-m); line-height: 1.45; max-width: 60ch; padding-bottom: clamp(24px,4vw,44px); border-bottom: var(--border); }
+.mb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: clamp(14px, 2.5vw, 24px); padding-block: clamp(24px,4vw,44px); }
+.mb-card { border: var(--border); background: var(--white); display: flex; flex-direction: column; overflow: hidden; }
+.mb-card__demo { aspect-ratio: 16/10; border-bottom: var(--border); position: relative; overflow: hidden; }
+.mb-card__body { padding: 14px 16px; }
+.mb-card__k { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--cold); }
+.mb-card__t { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; font-size: var(--fs-l); line-height: 1; letter-spacing: -.02em; margin: 6px 0 8px; }
+.mb-card__p { font-size: var(--fs-s); color: var(--graphite); }
+.mb-tags { display: flex; flex-wrap: wrap; gap: 6px; padding-block: clamp(20px,3vw,36px); border-top: var(--border); }
+.mb-tag { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .04em; text-transform: uppercase; border: var(--border); padding: 4px 8px; }
 
 /* ---- footer ---- */
 .foot { border-top: var(--border); padding-block: 22px; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }

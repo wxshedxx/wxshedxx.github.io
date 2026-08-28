@@ -154,7 +154,10 @@
       }
       cells[sel].classList.remove('peer');
       cells[sel].classList.add('sel');
+      var sv = grid[sel];
+      if (sv) for (var s = 0; s < 81; s++) if (grid[s] === sv) cells[s].classList.add('same');
     }
+    updatePad();
     // conflicts
     for (var k = 0; k < 81; k++) {
       var val = grid[k];
@@ -167,6 +170,16 @@
   }
 
   function select(i) { sel = i; render(); }
+
+  function updatePad() {
+    if (!padEl) return;
+    var count = {};
+    for (var i = 0; i < 81; i++) if (grid[i]) count[grid[i]] = (count[grid[i]] || 0) + 1;
+    Array.prototype.forEach.call(padEl.children, function (b) {
+      var d = +b.textContent;
+      if (d >= 1 && d <= 9) b.classList.toggle('used', count[d] === 9);
+    });
+  }
 
   function setVal(v) {
     if (sel < 0 || puzzle[sel] !== 0) return;
@@ -199,6 +212,8 @@
     store('tc-sudoku-solved', String(n));
     if (countEl) countEl.textContent = n;
     if (msgEl) msgEl.textContent = 'решено за ' + timerEl.textContent + '. новая?';
+    var promo = document.getElementById('sk-promo');
+    if (promo && level === 'сложно') promo.hidden = false;
   }
 
   function newGame() {
@@ -208,6 +223,8 @@
       puzzle = made.puzzle; solution = made.solution;
       grid = puzzle.slice();
       undo = []; sel = -1; byAlgo = false;
+      var promo = document.getElementById('sk-promo');
+      if (promo) promo.hidden = true;
       render();
       startTimer();
       if (msgEl) msgEl.textContent = 'уровень: ' + level;

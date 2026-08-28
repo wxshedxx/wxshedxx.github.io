@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Судоку — Таисия Чегодаева</title>
-<meta name="description" content="Генератор судоку с тремя уровнями и своим решателем на бэктрекинге. Без библиотек.">
+<meta name="description" content="Судоку с тремя уровнями. Свой генератор и решатель на переборе с возвратом. Без библиотек.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
@@ -14,6 +14,7 @@
   <div class="nav__in">
     <a href="index.html">Таисия</a>
     <a href="works.html">Работы</a>
+    <a href="moodboard.html">Мудборд</a>
     <a href="about.html">О себе</a>
     <a href="sudoku.html" aria-current="page">Судоку</a>
     <a class="nav__tg" href="https://t.me/taisechko" target="_blank" rel="noopener">Телеграм</a>
@@ -22,6 +23,7 @@
 
 <main class="wrap">
   <div class="shead"><span class="num">/sudoku</span><h2>Судоку</h2></div>
+  <p class="works-line">Просто размяться. Заодно — рабочий код вместо строчки «алгоритмы» в резюме.</p>
 
   <div class="sudoku-wrap">
     <div class="sk-board" id="sk-board" role="grid" aria-label="Поле судоку"></div>
@@ -48,11 +50,14 @@
 
       <div class="sk-pad" id="sk-pad" aria-label="Ввод цифр"></div>
 
+      <div class="sk-promo" id="sk-promo" hidden>
+        Разгадали сложное. <b>Напишите «дашборд»</b> в телеграм — посмотрю ваш и скажу, что бы поправила. Один разбор, бесплатно.
+      </div>
+
       <p class="sk-note">
-        Судоку здесь, потому что резюме говорит, а работающий код показывает.
-        Генератор строит полное решение бэктрекингом, потом убирает клетки, пока решение
-        остаётся единственным. «Решить» запускает тот же перебор с возвратом.
-        <a href="js/sudoku.js">Код решателя →</a>
+        Как это работает: генератор строит полное решение <b>перебором с возвратом</b>,
+        потом убирает клетки по одной, пока ответ остаётся единственным. «Решить» запускает
+        тот же перебор. Ни одной сторонней библиотеки — <a href="js/sudoku.js">весь код открыт →</a>
       </p>
     </div>
   </div>

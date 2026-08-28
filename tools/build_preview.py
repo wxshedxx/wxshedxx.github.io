@@ -22,14 +22,10 @@ def body_of(fn):
     b = re.sub(r'<script[^>]*></script>\s*', '', b)
     b = re.sub(r'<script>[^<]*</script>\s*', '', b)
     # rewrite links to hash routes
-    b = b.replace('href="index.html"', 'href="#home"')
-    b = b.replace('href="works.html"', 'href="#works"')
-    b = b.replace('href="about.html"', 'href="#about"')
-    b = b.replace('href="sudoku.html"', 'href="#sudoku"')
-    b = b.replace('href="../index.html"', 'href="#home"')
-    b = b.replace('href="../works.html"', 'href="#works"')
-    b = b.replace('href="../about.html"', 'href="#about"')
-    b = b.replace('href="../sudoku.html"', 'href="#sudoku"')
+    for a, b_ in [("index", "home"), ("works", "works"), ("about", "about"),
+                  ("sudoku", "sudoku"), ("moodboard", "moodboard")]:
+        b = b.replace(f'href="{a}.html"', f'href="#{b_}"')
+        b = b.replace(f'href="../{a}.html"', f'href="#{b_}"')
     b = re.sub(r'href="works/case\.html\?p=(p\d)"', r'href="#case/\1"', b)
     b = b.replace('href="js/sudoku.js"', 'href="#sudoku"')
     return b
@@ -39,6 +35,7 @@ home = body_of("index.html")
 works = body_of("works.html")
 about = body_of("about.html")
 sudoku = body_of("sudoku.html")
+moodboard = body_of("moodboard.html")
 case = body_of("works/case.html")
 
 html = f"""<meta charset="utf-8">
@@ -53,6 +50,7 @@ html = f"""<meta charset="utf-8">
 
 <div data-view="home" class="on">{home}</div>
 <div data-view="works">{works}</div>
+<div data-view="moodboard">{moodboard}</div>
 <div data-view="about">{about}</div>
 <div data-view="sudoku">{sudoku}</div>
 <div data-view="case">{case}</div>
@@ -80,7 +78,7 @@ function renderCase(id){{
 }}
 
 (function(){{
-  var VIEWS = ['home','works','about','sudoku','case'];
+  var VIEWS = ['home','works','moodboard','about','sudoku','case'];
   function route(){{
     var h = (location.hash||'').replace('#','') || 'home';
     var parts = h.split('/');
