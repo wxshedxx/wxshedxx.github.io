@@ -16,9 +16,22 @@ data_src = re.search(r"(var DATA = \{.*?\n  \};)", case_js, re.S).group(1)
 todo_src = re.search(r"(var TODO = .*?;)", case_js).group(1)
 
 
+import base64
+
+def _inline_folder_svgs(b):
+    for name in ("bi", "web", "bots"):
+        p = ROOT / "assets" / "folders" / f"{name}.svg"
+        if not p.exists():
+            continue
+        uri = "data:image/svg+xml;base64," + base64.b64encode(p.read_bytes()).decode()
+        b = b.replace(f'src="assets/folders/{name}.svg"', f'src="{uri}"')
+    return b
+
+
 def body_of(fn):
     h = (ROOT / fn).read_text(encoding="utf-8")
     b = re.search(r"<body[^>]*>(.*)</body>", h, re.S).group(1)
+    b = _inline_folder_svgs(b)
     b = re.sub(r'<script[^>]*></script>\s*', '', b)
     b = re.sub(r'<script>[^<]*</script>\s*', '', b)
     # rewrite links to hash routes
