@@ -3,16 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Таисия Чегодаева — аналитик и разработчик</title>
-<meta name="description" content="Продуктовый / BI-аналитик и разработчик. Отчётность с нуля, дашборды в DataLens и Power BI, ETL, Telegram-боты, веб.">
+<title>ТАИСИЯ ЧЕГОДАЕВА — BI-аналитик + разработчик</title>
+<meta name="description" content="BI / продуктовый аналитик и разработчик. Отчётность с нуля, дашборды в DataLens и Power BI, ETL, Telegram-боты, веб.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
 
 <header class="head">
   <div class="head__row">
-    <a class="mono-mark" href="index.html">Т. Чегодаева <span class="paren">— портфолио</span></a>
+    <a class="sig" href="index.html">Т. ЧЕГОДАЕВА<sup>°</sup></a>
     <nav class="nav" id="nav">
       <a href="index.html" aria-current="page" data-i18n="nav.work">работы</a>
       <a href="about.html" data-i18n="nav.about">профиль</a>
@@ -20,157 +22,153 @@
     </nav>
     <div class="head__tools">
       <button class="tbtn" id="lang-btn" type="button" aria-label="Сменить язык">EN</button>
-      <button class="tbtn" id="theme-btn" type="button" aria-label="Сменить тему">◐</button>
+      <button class="tbtn" id="theme-btn" type="button" aria-label="Сменить тему">LIGHT</button>
       <button class="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span></button>
     </div>
   </div>
 </header>
 
+<!-- ticker -->
+<div class="marquee marquee--ink" aria-hidden="true">
+  <div class="marquee__track">
+    <span data-i18n="tick">SQL · PYTHON · DATALENS · POWER BI · CLICKHOUSE · AIRFLOW · REST API · BPMN/UML · TELEGRAM BOTS · JAVASCRIPT · TILDA</span>
+  </div>
+</div>
+
 <main>
 
-  <!-- COVER -->
-  <section class="wrap cover">
-    <span class="ghost" aria-hidden="true" data-parallax="0.06">аналитика</span>
-    <span class="kicker cover__kicker" data-i18n="cover.kicker">// продуктовый / bi-аналитик · разработчик</span>
-    <div class="cover__grid">
-      <div>
-        <h1 class="display cover__title">
-          <span class="l" data-i18n="cover.t1">данные,</span>
-          <span class="l l--i" data-i18n="cover.t2">из которых</span>
-          <span class="l" data-i18n="cover.t3">видно решение</span>
-        </h1>
-        <div class="cover__foot">
-          <p class="standfirst" data-i18n="cover.sf">
-            Строю отчётность с нуля — от качества данных и метрик до дашбордов в DataLens
-            и Power BI. И собираю то, что эти данные порождает: интеграции, ботов, веб.
-          </p>
-          <p class="meta-line" data-i18n="cover.meta">москва / удалённо — открыта к проектам, 2026</p>
-        </div>
-      </div>
-      <figure class="frame">
-        <figcaption class="frame__tag" data-i18n="cover.figtag">рис. 01 — метрика во времени</figcaption>
-        <svg class="data-art" viewBox="0 0 320 400" preserveAspectRatio="none" aria-hidden="true">
-          <line class="axis" x1="24" y1="20" x2="24" y2="372"/>
-          <line class="axis" x1="24" y1="372" x2="304" y2="372"/>
-          <line class="axis" x1="24" y1="300" x2="304" y2="300"/>
-          <line class="axis" x1="24" y1="210" x2="304" y2="210"/>
-          <line class="axis" x1="24" y1="120" x2="304" y2="120"/>
-          <path class="area" d="M24,372 L24,300 C70,250 90,300 130,240 C170,180 190,210 230,120 C260,60 280,90 304,70 L304,372 Z"/>
-          <path class="curve" d="M24,300 C70,250 90,300 130,240 C170,180 190,210 230,120 C260,60 280,90 304,70"/>
-          <circle class="dot" cx="130" cy="240" r="3.5"/>
-          <circle class="dot" cx="230" cy="120" r="3.5"/>
-          <circle class="dot--hi dot" cx="304" cy="70" r="5"/>
-          <text x="240" y="58">+38%</text>
-          <text x="28" y="388">2023</text>
-          <text x="278" y="388">2026</text>
+  <!-- HERO -->
+  <section class="wrap hero">
+    <span class="hero__ghost" aria-hidden="true" data-parallax="0.08">таисия</span>
+    <p class="kick hero__kick"><span class="kick--tag" data-i18n="hero.tag">[ портфолио ]</span> <b>//</b> <span data-i18n="hero.years">2023 — 2026</span></p>
+
+    <h1 class="brut h-xl hero__title">
+      <span class="row glitch" data-text="BI-аналитик" data-i18n="hero.l1">BI-аналитик</span>
+      <span class="row row--2 glitch blue" data-text="+ разработчик" data-i18n="hero.l2">+ разработчик</span>
+    </h1>
+
+    <div class="sticker sticker--1" data-drag data-i18n="hero.sticker">открыта<br>к работе<br>// 2026</div>
+
+    <div class="hero__grid">
+      <p class="hero__sub" data-i18n="hero.sub">
+        <b>Строю отчётность с нуля</b> — от качества данных и метрик до дашбордов
+        в DataLens и Power BI. И собираю то, что эти данные порождает: интеграции,
+        Telegram-ботов, веб-приложения.
+      </p>
+      <div class="hero__shape" aria-hidden="true">
+        <svg class="spin" viewBox="0 0 200 200">
+          <ellipse cx="100" cy="100" rx="92" ry="34"/>
+          <ellipse cx="100" cy="100" rx="92" ry="34" transform="rotate(60 100 100)"/>
+          <ellipse cx="100" cy="100" rx="92" ry="34" transform="rotate(120 100 100)"/>
+          <ellipse class="r" cx="100" cy="100" rx="60" ry="60"/>
         </svg>
-      </figure>
+      </div>
     </div>
 
-    <div class="stats reveal" style="margin-top:clamp(36px,6vw,72px)">
-      <span data-i18n="s1"><b>с 2023</b> на фрилансе в аналитике</span>
-      <span data-i18n="s2"><b>3</b> telegram-бота в проде</span>
-      <span data-i18n="s3"><b>5+</b> bi-платформ в работе</span>
-      <span data-i18n="s4"><b>nda</b> — детали на созвоне</span>
+    <div class="stats reveal">
+      <div class="stat"><div class="stat__n"><span class="count" data-to="2023">2023</span></div><div class="stat__l" data-i18n="s1">на фрилансе</div></div>
+      <div class="stat"><div class="stat__n"><span class="count" data-to="3">3</span></div><div class="stat__l" data-i18n="s2">бота в проде</div></div>
+      <div class="stat"><div class="stat__n"><span class="count" data-to="5">5</span>+</div><div class="stat__l" data-i18n="s3">bi-платформ</div></div>
+      <div class="stat"><div class="stat__n">NDA</div><div class="stat__l" data-i18n="s4">детали на созвоне</div></div>
     </div>
   </section>
 
+  <!-- MARQUEE -->
+  <div class="marquee marquee--rev" aria-hidden="true">
+    <div class="marquee__track">
+      <span data-i18n="mq2">ДАННЫЕ → РЕШЕНИЯ · МЕТРИКИ · ВОРОНКИ · ETL · ДАШБОРДЫ · A/B · АВТОМАТИЗАЦИЯ ОТЧЁТНОСТИ</span>
+    </div>
+  </div>
+
   <!-- WORK -->
   <section class="wrap section" id="work">
-    <div class="index-head">
-      <h2 class="sec-head"><span class="paren">(01)</span> <span data-i18n="work.head">работы</span></h2>
-      <p class="meta-line" data-i18n="work.note">часть — под nda: задача и результат, без данных заказчика</p>
+    <div class="sh">
+      <h2 class="sh__t"><span class="n">[01]</span> <span data-i18n="work.head">работы</span></h2>
+      <span class="kick" data-i18n="work.note">часть — под nda: задача и результат, без данных</span>
     </div>
 
-    <div class="index">
-      <article class="entry reveal">
-        <span class="entry__no">01</span>
-        <h3 class="entry__title" data-i18n="p1.name">BI-отчётность: CRM + API → БД → дашборды</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p1.desc">Источники (CRM, сервисы) через REST API, загрузка в PostgreSQL / ClickHouse, витрины, унификация метрик, дашборды и регулярная отчётность для бизнес-команд.</p>
-          <div class="entry__tags"><span>DataLens</span><span>Power BI</span><span>ETL</span><span>SQL</span><span>2023–2026</span></div>
+    <div class="jobs">
+      <article class="job reveal">
+        <span class="job__no">01</span>
+        <div>
+          <h3 class="job__title" data-i18n="p1.name">BI-отчётность: CRM + API → БД → дашборды</h3>
+          <p class="job__desc" data-i18n="p1.desc">Источники (CRM, сервисы) через REST API → загрузка в PostgreSQL / ClickHouse → витрины, унификация метрик, дашборды и регулярная отчётность для бизнес-команд.</p>
+          <div class="job__tags"><span class="chip">DataLens</span><span class="chip">Power BI</span><span class="chip">ETL</span><span class="chip">SQL</span></div>
         </div>
       </article>
-
-      <article class="entry reveal">
-        <span class="entry__no">02</span>
-        <h3 class="entry__title" data-i18n="p2.name">Приложение для прогулок · NDA</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p2.desc">Роль аналитика и частично координатора: требования к функциональности и метрикам, согласование целей и показателей, постановка задач команде, контроль статуса.</p>
-          <div class="entry__tags"><span>требования</span><span>метрики</span><span>координация</span><span>nda</span></div>
+      <article class="job reveal">
+        <span class="job__no">02</span>
+        <div>
+          <h3 class="job__title" data-i18n="p2.name">Приложение для прогулок · NDA</h3>
+          <p class="job__desc" data-i18n="p2.desc">Аналитик и частично координатор: требования к функциональности и метрикам, согласование целей и показателей, постановка задач команде, контроль статуса.</p>
+          <div class="job__tags"><span class="chip">требования</span><span class="chip">метрики</span><span class="chip">координация</span></div>
         </div>
       </article>
-
-      <article class="entry reveal">
-        <span class="entry__no">03</span>
-        <h3 class="entry__title" data-i18n="p3.name">Telegram-бот «Староста»</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p3.desc">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Реальная аудитория — 33 человека, живые пользовательские сценарии.</p>
-          <div class="entry__tags"><span>Python</span><span>Bot API</span><span>33 польз.</span></div>
+      <article class="job reveal">
+        <span class="job__no">03</span>
+        <div>
+          <h3 class="job__title" data-i18n="p3.name">Telegram-бот «Староста»</h3>
+          <p class="job__desc" data-i18n="p3.desc">Организационный продукт для учебной группы: расписание, уведомления, очередь, материалы. Реальная аудитория — 33 человека, живые пользовательские сценарии.</p>
+          <div class="job__tags"><span class="chip">Python</span><span class="chip">Bot API</span><span class="chip">33 польз.</span></div>
         </div>
       </article>
-
-      <article class="entry reveal">
-        <span class="entry__no">04</span>
-        <h3 class="entry__title" data-i18n="p4.name">Новостной бот с автопостингом</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p4.desc">Пайплайн: парсинг источников → отбор релевантного → переформулировка под шаблон нейромоделью → публикация в Telegram. Фокус — снижение ручной работы.</p>
-          <div class="entry__tags"><span>парсинг</span><span>llm</span><span>автоматизация</span></div>
+      <article class="job reveal">
+        <span class="job__no">04</span>
+        <div>
+          <h3 class="job__title" data-i18n="p4.name">Новостной бот с автопостингом</h3>
+          <p class="job__desc" data-i18n="p4.desc">Пайплайн: парсинг источников → отбор релевантного → переформулировка под шаблон нейромоделью → публикация в Telegram. Фокус — снижение ручной работы.</p>
+          <div class="job__tags"><span class="chip">парсинг</span><span class="chip">LLM</span><span class="chip">автоматизация</span></div>
         </div>
       </article>
-
-      <article class="entry reveal">
-        <span class="entry__no">05</span>
-        <h3 class="entry__title" data-i18n="p5.name">Веб-приложение для стартапа</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p5.desc">Проектная разработка функциональности на JavaScript в рамках задач стартапа.</p>
-          <div class="entry__tags"><span>JavaScript</span><span>продуктовые задачи</span></div>
+      <article class="job reveal">
+        <span class="job__no">05</span>
+        <div>
+          <h3 class="job__title" data-i18n="p5.name">Веб-приложение для стартапа</h3>
+          <p class="job__desc" data-i18n="p5.desc">Проектная разработка функциональности на JavaScript в рамках задач стартапа.</p>
+          <div class="job__tags"><span class="chip">JavaScript</span><span class="chip">продукт</span></div>
         </div>
       </article>
-
-      <article class="entry reveal">
-        <span class="entry__no">06</span>
-        <h3 class="entry__title" data-i18n="p6.name">Учебно-прикладные: ETL на Airflow, EDA, SQL</h3>
-        <div class="entry__body">
-          <p class="entry__desc" data-i18n="p6.desc">Автоматизированный сбор и подготовка данных для визуализации на Apache Airflow; аналитика на Python (EDA, визуализация); задачи по SQL и проектированию витрин.</p>
-          <div class="entry__tags"><span>Airflow</span><span>Python</span><span>SQL</span></div>
+      <article class="job reveal">
+        <span class="job__no">06</span>
+        <div>
+          <h3 class="job__title" data-i18n="p6.name">Учебно-прикладные: ETL, EDA, SQL</h3>
+          <p class="job__desc" data-i18n="p6.desc">Автоматизированный сбор и подготовка данных на Apache Airflow; аналитика на Python (EDA, визуализация); задачи по SQL и проектированию витрин.</p>
+          <div class="job__tags"><span class="chip">Airflow</span><span class="chip">Python</span><span class="chip">SQL</span></div>
         </div>
       </article>
     </div>
   </section>
 
   <!-- STACK -->
-  <section class="wrap section--tight">
-    <div class="index-head">
-      <h2 class="sec-head"><span class="paren">(02)</span> <span data-i18n="stack.head">инструменты</span></h2>
-    </div>
-    <div class="ledger reveal">
-      <div class="ledger__row"><div class="ledger__when" data-i18n="sk.analytics">аналитика</div><div class="ledger__what"><p data-i18n="sk.analytics.list">KPI и метрики · воронки / конверсии · когортный анализ · гипотезы и оценка эффекта · сегментация · A/B (база)</p></div></div>
-      <div class="ledger__row"><div class="ledger__when">sql / бд</div><div class="ledger__what"><p>PostgreSQL · MySQL · ClickHouse · <span data-i18n="sk.marts">витрины, выгрузки</span></p></div></div>
-      <div class="ledger__row"><div class="ledger__when">python</div><div class="ledger__what"><p>pandas · numpy · matplotlib / plotly · <span data-i18n="sk.eda">обработка, EDA</span></p></div></div>
-      <div class="ledger__row"><div class="ledger__when" data-i18n="sk.bi">bi</div><div class="ledger__what"><p>Yandex DataLens <span class="paren" data-i18n="sk.cert">(сертификат)</span> · Power BI · Excel · Visiology · Pix BI</p></div></div>
-      <div class="ledger__row"><div class="ledger__when" data-i18n="sk.etl">данные / etl</div><div class="ledger__what"><p>REST API · Apache Airflow · <span data-i18n="sk.dq">контроль качества данных</span> · BPMN / UML</p></div></div>
-      <div class="ledger__row"><div class="ledger__when" data-i18n="sk.dev">разработка</div><div class="ledger__what"><p>Python · JavaScript · Telegram Bot API · Tilda · Git · Jupyter</p></div></div>
+  <section class="wrap section" style="padding-top:0">
+    <div class="sh"><h2 class="sh__t"><span class="n">[02]</span> <span data-i18n="stack.head">стек</span></h2></div>
+    <div class="grid-cells reveal">
+      <div class="cell"><div class="cell__h" data-i18n="sk.analytics">аналитика</div><p class="cell__l" data-i18n="sk.analytics.l">KPI и метрики · воронки / конверсии · когорты · гипотезы, оценка эффекта · сегментация · A/B</p></div>
+      <div class="cell"><div class="cell__h">SQL / БД</div><p class="cell__l">PostgreSQL · MySQL · ClickHouse · <span data-i18n="sk.marts">витрины, выгрузки</span></p></div>
+      <div class="cell"><div class="cell__h">Python</div><p class="cell__l">pandas · numpy · matplotlib / plotly · <span data-i18n="sk.eda">обработка, EDA</span></p></div>
+      <div class="cell"><div class="cell__h">BI</div><p class="cell__l">Yandex DataLens <span data-i18n="sk.cert">(сертификат)</span> · Power BI · Excel · Visiology · Pix BI</p></div>
+      <div class="cell"><div class="cell__h" data-i18n="sk.etl">Данные / ETL</div><p class="cell__l">REST API · Apache Airflow · <span data-i18n="sk.dq">контроль качества</span> · BPMN / UML</p></div>
+      <div class="cell"><div class="cell__h" data-i18n="sk.dev">Разработка</div><p class="cell__l">Python · JavaScript · Telegram Bot API · Tilda · Git · Jupyter</p></div>
     </div>
   </section>
 
-  <!-- CTA -->
-  <section class="wrap section cta">
-    <span class="ghost" aria-hidden="true" data-parallax="0.05">контакт</span>
-    <div class="cta__inner">
-      <p class="kicker kicker--accent" style="margin-bottom:22px" data-i18n="cta.kicker">// открыта к проектам</p>
-      <a class="link-xl" href="contact.html">
-        <span data-i18n="cta.link">напишите мне</span><span class="arw">→</span>
-      </a>
-    </div>
+  <!-- FLOOR / CTA -->
+  <div class="floor" aria-hidden="true">
+    <div class="floor__grid"></div>
+    <div class="floor__txt brut"><span data-i18n="floor.txt">данные → решения</span></div>
+  </div>
+
+  <section class="wrap section" style="text-align:center">
+    <p class="kick blue" style="justify-content:center;margin-bottom:26px" data-i18n="cta.kick">// открыта к проектам</p>
+    <a class="blk" href="contact.html" data-magnet><span data-i18n="cta.link">напиши мне</span> →</a>
   </section>
 
 </main>
 
 <footer class="foot">
   <div class="wrap foot__row">
-    <span>© <span id="year">2026</span> таисия чегодаева</span>
-    <span data-i18n="foot.tag">аналитик · разработчик · москва</span>
+    <span>© <span id="year">2026</span> ТАИСИЯ ЧЕГОДАЕВА</span>
+    <span data-i18n="foot.tag">BI-аналитик · разработчик · Москва</span>
     <a href="mailto:taisiyachegodaeva@gmail.com">taisiyachegodaeva@gmail.com</a>
   </div>
 </footer>
