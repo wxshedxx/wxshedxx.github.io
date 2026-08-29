@@ -32,4 +32,43 @@
       }
     });
   });
+
+  /* draggable stickers (о себе) — desktop only */
+  var fine = window.matchMedia('(hover: hover) and (min-width: 821px)').matches;
+  var noMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (fine && !noMotion) {
+    document.querySelectorAll('[data-drag]').forEach(function (el) {
+      el.addEventListener('pointerdown', function (e) {
+        if (e.button !== 0) return;
+        var r = el.getBoundingClientRect();
+        var rot = el.style.transform;
+        el.style.position = 'fixed';
+        el.style.margin = '0';
+        el.style.left = r.left + 'px';
+        el.style.top = r.top + 'px';
+        el.style.right = 'auto';
+        el.style.bottom = 'auto';
+        el.style.zIndex = 60;
+        var ox = e.clientX - r.left, oy = e.clientY - r.top, lastX = e.clientX;
+        el.setPointerCapture(e.pointerId);
+        function mv(ev) {
+          var x = Math.max(4, Math.min(innerWidth - el.offsetWidth - 4, ev.clientX - ox));
+          var y = Math.max(4, Math.min(innerHeight - el.offsetHeight - 4, ev.clientY - oy));
+          var tilt = Math.max(-14, Math.min(14, (ev.clientX - lastX) * 0.7));
+          lastX = ev.clientX;
+          el.style.left = x + 'px'; el.style.top = y + 'px';
+          el.style.transform = 'rotate(' + tilt + 'deg)';
+        }
+        function up() {
+          el.releasePointerCapture(e.pointerId);
+          el.removeEventListener('pointermove', mv);
+          el.removeEventListener('pointerup', up);
+          el.style.transform = rot || 'rotate(-2deg)';
+        }
+        el.addEventListener('pointermove', mv);
+        el.addEventListener('pointerup', up);
+        e.preventDefault();
+      });
+    });
+  }
 })();
