@@ -283,12 +283,12 @@ body[data-page="case"] { background: var(--white); }
 }
 @media (min-width: 821px) { .stk-row { display: contents; } }
 /* закреплены внутри .about-hero, в промежутке между текстом и фото */
-.stk--s1 { top: 2px;    left: 47%;  transform: rotate(-5deg); }
-.stk--s2 { bottom: 12px; left: 44%; transform: rotate(4deg); }
-.stk--s3 { top: 38%;    left: 38%;  transform: rotate(-11deg); z-index: 6; }
-.stk--s4 { top: -22px;  right: 12%; transform: rotate(12deg); z-index: 6; }
+.stk--s1 { top: -6px;   left: 40%;  transform: rotate(-5deg); }
+.stk--s2 { top: 52%;    left: 32%;  transform: rotate(4deg); }
+.stk--s3 { top: 24%;    left: 22%;  transform: rotate(-11deg); z-index: 6; }
+.stk--s4 { top: -28px;  right: 15%; transform: rotate(12deg); z-index: 6; }
 @media (max-width: 1040px) and (min-width: 821px) {
-  .stk--s1 { left: 38%; } .stk--s2 { left: 34%; } .stk--s3 { left: 26%; } .stk--s4 { right: 6%; }
+  .stk--s1 { left: 28%; } .stk--s2 { left: 14%; } .stk--s3 { left: 6%; } .stk--s4 { right: 4%; }
 }
 
 /* ---- sudoku (розовый) ---- */
