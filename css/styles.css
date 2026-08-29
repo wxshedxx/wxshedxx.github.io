@@ -18,6 +18,7 @@
   --cold:     #A6A4A1;   /* второстепенный текст */
   --pink:     #EFA3C2;   /* фон «судоку», ховеры */
   --rose:     #DFA0B0;   /* акцент, контакты */
+  --rose-grey:#D0BEC4;   /* фон «работы» — серо-розовый */
   --denim:    #3F4B5B;   /* фон «о себе» */
   --leopard:  #B4894F;
 
@@ -57,7 +58,7 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-body[data-page="works"]  { background: var(--silver); }
+body[data-page="works"]  { background: var(--rose-grey); }
 body[data-page="about"]  { background: var(--denim); color: var(--milk); }
 body[data-page="sudoku"] { background: var(--pink); }
 
@@ -154,38 +155,48 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 .invite__rows a:hover, .invite__rows button:hover { background: var(--wash); color: var(--rose); }
 @media (max-width: 560px) { .invite__rows .k { width: 100%; } }
 
-/* ===== FOLDERS (работы — kept from earlier) ===== */
-.works-line { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); padding-block: 4px clamp(46px,6vw,74px); }
-.folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(18px, 3vw, 40px); padding-bottom: clamp(30px, 4vw, 48px); }
-.folder { position: relative; padding-top: 66px; outline-offset: 4px; }
-.folder__cap { margin-top: 10px; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
-/* folder icon (PNG на молочном фоне) сидит в молочном слоте с жёсткой рамкой.
-   Нет файла → img самоудаляется → CSS-заглушка. */
+/* ===== FOLDERS (работы) — 2×2, серо-розовый фон, листы А4 вверх ===== */
+.works-line { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--graphite); padding-block: 4px clamp(84px, 11vw, 128px); }
+.folders {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: clamp(96px, 13vw, 150px) clamp(24px, 4vw, 52px);
+  padding-bottom: clamp(30px, 4vw, 48px);
+}
+.folder { position: relative; padding-top: 118px; outline-offset: 4px; }
+.folder__cap { margin-top: 12px; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
+/* folder icon (PNG на молочном фоне) сидит в молочном слоте с жёсткой рамкой */
 .folder__pic { position: absolute; inset: 6px; z-index: 1; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
 .folder__face:has(.folder__pic) { background: var(--milk); padding: 0; overflow: hidden; }
 .folder__face:has(.folder__pic)::before, .folder__face:has(.folder__pic)::after { display: none; }
 .folder:has(.folder__pic) .folder__clip { display: none; }
 .folder__face:has(.folder__pic) .folder__label { display: none; }
 .folder:has(.folder__pic) .folder__cap { color: var(--wash); font-weight: 500; }
-.folder:has(.folder__pic) .folder__cap b { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: var(--fs-s); display: block; margin-bottom: 2px; }
-.folder__sheets { position: absolute; left: 6%; right: 6%; top: 28px; height: 0; z-index: 1; list-style: none; }
+.folder:has(.folder__pic) .folder__cap b { font-family: var(--f-display); font-weight: 800; text-transform: uppercase; letter-spacing: 0; font-size: var(--fs-m); display: block; margin-bottom: 2px; }
+
+/* листы проектов — как А4, поднимаются строго вверх */
+.folder__sheets { position: absolute; left: 0; right: 0; top: 118px; height: 0; z-index: 1; list-style: none; }
 .sheet {
-  position: absolute; left: 50%; top: 0; width: 86%; transform-origin: 50% 100%;
-  background: var(--white); border: var(--border); padding: 9px 11px; text-align: left;
-  display: flex; gap: 9px; align-items: baseline;
-  font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .02em; text-transform: uppercase;
-  transition: transform 70ms linear;
+  position: absolute; left: 50%; bottom: -46px;
+  width: min(62%, 260px); height: 234px;
+  background: #FBFAF8; border: var(--border);
+  padding: 13px 15px;
+  display: flex; gap: 8px; align-items: baseline;
+  font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .02em; text-transform: uppercase; line-height: 1.4;
+  transition: transform 130ms linear;
+  background-image: repeating-linear-gradient(#FBFAF8 0 26px, rgba(30,28,31,.07) 26px 27px);
 }
 .sheet b { font-weight: 700; flex: none; }
-.folder__sheets > li:nth-child(1) .sheet { transform: translate(-50%, 0) rotate(-3deg); }
-.folder__sheets > li:nth-child(2) .sheet { transform: translate(-50%, 7px) rotate(2deg); }
-.folder__sheets > li:nth-child(3) .sheet { transform: translate(-50%, 14px) rotate(5deg); }
-.folder:hover .folder__sheets > li:nth-child(1) .sheet, .folder:focus-within .folder__sheets > li:nth-child(1) .sheet { transform: translate(-86%, -58px) rotate(-8deg); }
-.folder:hover .folder__sheets > li:nth-child(2) .sheet, .folder:focus-within .folder__sheets > li:nth-child(2) .sheet { transform: translate(-50%, -72px) rotate(1deg); }
-.folder:hover .folder__sheets > li:nth-child(3) .sheet, .folder:focus-within .folder__sheets > li:nth-child(3) .sheet { transform: translate(-14%, -58px) rotate(9deg); }
-.folder__sheets > li:only-child .sheet { transform: translate(-50%, 4px) rotate(-2deg); }
-.folder:hover .folder__sheets > li:only-child .sheet, .folder:focus-within .folder__sheets > li:only-child .sheet { transform: translate(-50%, -64px) rotate(-3deg); }
-.sheet:hover { background: var(--pink); border-color: var(--wash); }
+/* rest — тугая стопка, чуть торчат сверху; li:1 выше всех, z ниже всех */
+.folder__sheets > li:nth-child(1) .sheet { transform: translate(-50%, 150px); z-index: 1; }
+.folder__sheets > li:nth-child(2) .sheet { transform: translate(-50%, 161px); z-index: 2; }
+.folder__sheets > li:nth-child(3) .sheet { transform: translate(-50%, 172px); z-index: 3; }
+.folder__sheets > li:only-child .sheet { transform: translate(-50%, 158px); z-index: 1; }
+/* hover / focus — поднялись вертикально, разъехались по высоте */
+.folder:hover .folder__sheets > li:nth-child(1) .sheet, .folder:focus-within .folder__sheets > li:nth-child(1) .sheet { transform: translate(-50%, -24px); }
+.folder:hover .folder__sheets > li:nth-child(2) .sheet, .folder:focus-within .folder__sheets > li:nth-child(2) .sheet { transform: translate(-50%, 20px); }
+.folder:hover .folder__sheets > li:nth-child(3) .sheet, .folder:focus-within .folder__sheets > li:nth-child(3) .sheet { transform: translate(-50%, 64px); }
+.folder:hover .folder__sheets > li:only-child .sheet, .folder:focus-within .folder__sheets > li:only-child .sheet { transform: translate(-50%, 0); }
+.sheet:hover { background: var(--pink); border-color: var(--wash); background-image: none; }
 
 .folder__face { position: relative; z-index: 2; aspect-ratio: 5 / 4; border: var(--border); background: var(--silver); padding: 16px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
 .folder__face::before { content: ""; position: absolute; top: -1.5px; left: -1.5px; width: 44%; height: 18px; background: inherit; border: var(--border); border-bottom: 0; transform: translateY(-100%); clip-path: polygon(0 0, 82% 0, 100% 100%, 0 100%); }
@@ -203,11 +214,13 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 @media (hover: none) {
   .folder { padding-top: 12px; }
   .folder__sheets { position: static; height: auto; margin-bottom: 12px; }
-  .sheet { position: static; width: 100%; transform: none !important; margin-bottom: 6px; }
+  .sheet { position: static; width: 100%; height: auto; min-height: 0; transform: none !important; margin-bottom: 6px; background-image: none; }
   .folder__face::before { position: static; transform: none; clip-path: none; width: 40%; display: block; margin-bottom: -1.5px; }
-  .folders { grid-template-columns: 1fr; gap: 24px; }
+  .folders { grid-template-columns: 1fr; gap: 26px; }
 }
-@media (max-width: 720px) and (hover: hover) { .folders { grid-template-columns: 1fr; gap: 74px; } }
+@media (max-width: 620px) and (hover: hover) {
+  .folders { grid-template-columns: 1fr; gap: 96px; }
+}
 
 /* ---- case page (белый) ---- */
 body[data-page="case"] { background: var(--white); }
