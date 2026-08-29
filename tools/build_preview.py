@@ -19,7 +19,7 @@ todo_src = re.search(r"(var TODO = .*?;)", case_js).group(1)
 import base64
 
 def _inline_folder_svgs(b):
-    for name in ("bi", "web", "bots"):
+    for name in ("dashboards", "etl", "sites", "bots"):
         p = ROOT / "assets" / "folders" / f"{name}.svg"
         if not p.exists():
             continue
