@@ -18,20 +18,25 @@ todo_src = re.search(r"(var TODO = .*?;)", case_js).group(1)
 
 import base64
 
-def _inline_folder_svgs(b):
-    for name in ("dashboards", "etl", "sites", "bots"):
-        p = ROOT / "assets" / "folders" / f"{name}.svg"
-        if not p.exists():
+_MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
+
+def _inline_assets(b):
+    for rel in ["assets/folders", "assets/stickers", "assets/about"]:
+        d = ROOT / rel
+        if not d.is_dir():
             continue
-        uri = "data:image/svg+xml;base64," + base64.b64encode(p.read_bytes()).decode()
-        b = b.replace(f'src="assets/folders/{name}.svg"', f'src="{uri}"')
+        for p in d.iterdir():
+            if p.suffix.lower() not in _MIME:
+                continue
+            uri = f"data:{_MIME[p.suffix.lower()]};base64," + base64.b64encode(p.read_bytes()).decode()
+            b = b.replace(f'src="{rel}/{p.name}"', f'src="{uri}"')
     return b
 
 
 def body_of(fn):
     h = (ROOT / fn).read_text(encoding="utf-8")
     b = re.search(r"<body[^>]*>(.*)</body>", h, re.S).group(1)
-    b = _inline_folder_svgs(b)
+    b = _inline_assets(b)
     b = re.sub(r'<script[^>]*></script>\s*', '', b)
     b = re.sub(r'<script>[^<]*</script>\s*', '', b)
     # rewrite links to hash routes

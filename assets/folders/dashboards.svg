@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 192">
-<defs><pattern id="g" width="13" height="13" patternUnits="userSpaceOnUse" patternTransform="rotate(9)"><rect width="13" height="13" fill="#C7C5C0"/><circle cx="3" cy="4" r="1.4" fill="#FCFBF8"/><circle cx="9" cy="9" r="1.1" fill="#98948C"/><circle cx="7" cy="2" r=".8" fill="#EDEBE6"/><circle cx="12" cy="12" r="1.2" fill="#FCFBF8"/><circle cx="1" cy="10" r="1" fill="#B0ADA5"/><circle cx="5" cy="11" r=".7" fill="#EDEBE6"/></pattern></defs>
-<path d="M30 30 a20 20 0 0 0 -20 20 v112 a20 20 0 0 0 20 20 h180 a20 20 0 0 0 20 -20 v-92 a20 20 0 0 0 -20 -20 h-86 l-13 -14 a12 12 0 0 0 -9 -4 h-43 a12 12 0 0 0 -12 12 z" fill="#B0ADA5" stroke="#1E1C1F" stroke-width="4" stroke-linejoin="round"/>
-<path d="M14 66 h212 v78 a20 20 0 0 1 -20 20 H34 a20 20 0 0 1 -20 -20 z" fill="url(#g)" stroke="#1E1C1F" stroke-width="4" stroke-linejoin="round"/>
-<g stroke="#1E1C1F" stroke-width="2.5" fill="none"><circle cx="26" cy="82" r="4"/><circle cx="214" cy="82" r="4"/><circle cx="26" cy="150" r="4"/><circle cx="214" cy="150" r="4"/></g>
-</svg>

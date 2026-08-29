@@ -159,10 +159,10 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 .folders { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: clamp(18px, 3vw, 40px); padding-bottom: clamp(30px, 4vw, 48px); }
 .folder { position: relative; padding-top: 66px; outline-offset: 4px; }
 .folder__cap { margin-top: 10px; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; color: var(--graphite); }
-/* photo-cutout folder: drop a transparent PNG in as .folder__pic and the
-   CSS face (border/texture/tab) steps aside. Missing file → img self-removes → CSS face. */
-.folder__pic { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: contain; }
-.folder__face:has(.folder__pic) { border: 0; background: transparent !important; padding: 0; overflow: visible; }
+/* folder icon (PNG на молочном фоне) сидит в молочном слоте с жёсткой рамкой.
+   Нет файла → img самоудаляется → CSS-заглушка. */
+.folder__pic { position: absolute; inset: 6px; z-index: 1; width: calc(100% - 12px); height: calc(100% - 12px); object-fit: contain; }
+.folder__face:has(.folder__pic) { background: var(--milk); padding: 0; overflow: hidden; }
 .folder__face:has(.folder__pic)::before, .folder__face:has(.folder__pic)::after { display: none; }
 .folder:has(.folder__pic) .folder__clip { display: none; }
 .folder__face:has(.folder__pic) .folder__label { display: none; }
@@ -252,12 +252,11 @@ body[data-page="case"] { background: var(--white); }
 .about-ref span { color: #A9B4C2; }
 @media (max-width: 640px) { .about-cols { grid-template-columns: 1fr; } }
 
-/* stickers — scattered, draggable on desktop */
-.stk { position: absolute; z-index: 5; font-family: var(--f-mono); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; touch-action: none; user-select: none; }
-.stk--note { background: var(--milk); color: var(--wash); border: var(--border); padding: 9px 12px; max-width: 190px; line-height: 1.45; }
-.stk--note::before { content: ""; position: absolute; top: -9px; left: 50%; width: 44px; height: 14px; transform: translateX(-50%) rotate(-4deg); background: rgba(199,197,192,.6); border: 1px solid rgba(30,28,31,.3); }
-.stk--heart, .stk--star, .stk--leo { width: 62px; height: 62px; }
-.stk--leo { border: var(--border); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Crect width='60' height='60' fill='%23B98F55'/%3E%3Cg fill='%233B2A14'%3E%3Cpath d='M10 10c7-3 11 3 8 9s-12 5-14-3 -1-4 6-6z'/%3E%3Cpath d='M38 8c5-1 8 4 5 8s-11 3-12-3 0-4 7-5z'/%3E%3Cpath d='M44 34c6-2 9 4 6 9s-12 3-13-3 0-4 7-6z'/%3E%3Cpath d='M14 40c6-2 9 4 6 9s-12 3-13-4 0-3 7-5z'/%3E%3C/g%3E%3C/svg%3E"); border-radius: 999px; }
+/* stickers — вырезаны из фигмы, разбросаны, таскаются на десктопе */
+.stk { position: absolute; z-index: 5; touch-action: none; user-select: none; -webkit-user-drag: none; }
+.stk img { display: block; width: 100%; height: auto; -webkit-user-drag: none; pointer-events: none; }
+.stk--label { width: clamp(120px, 13vw, 160px); }
+.stk--icon  { width: clamp(46px, 5vw, 62px); }
 .stk-drag { cursor: grab; }
 .stk-drag:active { cursor: grabbing; }
 @media (max-width: 820px) {
@@ -266,10 +265,10 @@ body[data-page="case"] { background: var(--white); }
 }
 @media (min-width: 821px) { .stk-row { display: contents; } }
 /* positioned within .about-hero (compact) — kept out of the headline */
-.stk--s1 { top: -8px;  left: 52%;  transform: rotate(-5deg); }
-.stk--s2 { top: 44%;   left: 56%;  transform: rotate(4deg); }
-.stk--s3 { bottom: -4px; left: 44%; transform: rotate(-9deg); }
-.stk--s4 { top: 6px;   right: -12px; transform: rotate(10deg); }
+.stk--s1 { top: 12px;  left: 50%;  transform: rotate(-5deg); }
+.stk--s2 { top: 52%;   left: 55%;  transform: rotate(4deg); }
+.stk--s3 { bottom: 6px; left: 42%; transform: rotate(-9deg); }
+.stk--s4 { top: 2px;   right: -14px; transform: rotate(10deg); }
 @media (max-width: 1040px) and (min-width: 821px) {
   .stk--s1 { left: 40%; } .stk--s2 { left: 46%; } .stk--s3 { left: 34%; }
 }
