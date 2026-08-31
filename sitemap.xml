@@ -2,12 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>/index.html</loc></url>
   <url><loc>/works.html</loc></url>
+  <url><loc>/moodboard.html</loc></url>
   <url><loc>/about.html</loc></url>
   <url><loc>/sudoku.html</loc></url>
   <url><loc>/works/case.html?p=p1</loc></url>
-  <url><loc>/works/case.html?p=p2</loc></url>
   <url><loc>/works/case.html?p=p3</loc></url>
   <url><loc>/works/case.html?p=p4</loc></url>
   <url><loc>/works/case.html?p=p5</loc></url>
   <url><loc>/works/case.html?p=p6</loc></url>
+  <url><loc>/works/case.html?p=p7</loc></url>
+  <url><loc>/works/case.html?p=p8</loc></url>
+  <url><loc>/works/case.html?p=p9</loc></url>
 </urlset>
