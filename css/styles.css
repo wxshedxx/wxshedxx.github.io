@@ -258,24 +258,6 @@ body[data-page="case"] { background: var(--white); }
 .about-ref span { color: #A9B4C2; }
 @media (max-width: 640px) { .about-cols { grid-template-columns: 1fr; } }
 
-/* stickers — вырезаны из фигмы, закреплены на местах (не таскаются) */
-.stk { position: absolute; z-index: 5; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-.stk img { display: block; width: 100%; height: auto; -webkit-user-drag: none; }
-.stk--label { width: clamp(160px, 20vw, 240px); }
-.stk--icon  { width: clamp(70px, 8vw, 104px); }
-@media (max-width: 820px) {
-  .stk { position: relative !important; inset: auto !important; display: inline-flex; transform: none !important; margin: 10px 10px 0 0; z-index: 1 !important; }
-  .stk-row { padding-top: 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-}
-@media (min-width: 821px) { .stk-row { display: contents; } }
-/* закреплены внутри .about-hero, в промежутке между текстом и фото */
-.stk--s1 { top: -6px;   left: 40%;  transform: rotate(-5deg); }
-.stk--s2 { top: 52%;    left: 32%;  transform: rotate(4deg); }
-.stk--s3 { top: 24%;    left: 22%;  transform: rotate(-11deg); z-index: 6; }
-.stk--s4 { top: -28px;  right: 15%; transform: rotate(12deg); z-index: 6; }
-@media (max-width: 1040px) and (min-width: 821px) {
-  .stk--s1 { left: 28%; } .stk--s2 { left: 14%; } .stk--s3 { left: 6%; } .stk--s4 { right: 4%; }
-}
 
 /* ---- sudoku (розовый) ---- */
 .sudoku-wrap { padding-block: clamp(24px,4vw,44px) clamp(40px,7vw,90px); display: grid; grid-template-columns: minmax(0, 460px) 1fr; gap: clamp(20px, 4vw, 48px); align-items: start; }
