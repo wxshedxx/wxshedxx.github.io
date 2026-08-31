@@ -7,3 +7,6 @@ assets/**/*.orig.png
 assets/works/*.pdf
 assets/works/_*/
 _notes/
+
+__pycache__/
+*.pyc
