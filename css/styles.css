@@ -212,7 +212,7 @@ body[data-page="about"] .nav a:hover { background: var(--milk); color: var(--was
 /* ---- case page (белый) ---- */
 body[data-page="case"] { background: var(--white); }
 .case-hd { padding-block: clamp(24px,4vw,44px) clamp(16px,2vw,24px); border-bottom: var(--border); }
-.case-hd .huge { font-size: var(--fs-huge); }
+.case-hd .huge { font-size: clamp(30px, 6.4vw, 76px); line-height: .96; letter-spacing: -.02em; }
 .case-hd .sub { margin-top: 16px; font-size: var(--fs-m); max-width: 60ch; }
 .case-step { padding-block: clamp(26px, 3.5vw, 44px); border-bottom: var(--border); display: grid; grid-template-columns: 180px 1fr; gap: 12px 28px; align-items: start; }
 .case-step__k { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .1em; text-transform: uppercase; color: var(--cold); }
