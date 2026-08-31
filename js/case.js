@@ -16,10 +16,10 @@
       link: 'https://datalens.yandex/walj454m4r54g',
       linkLabel: 'Открыть дашборд в DataLens',
       shots: [
-        ['ksylophone-1.png', 'Обзор бизнеса: выручка 17,1 млн ₽, маржа 42,63%, средний чек 19 214 ₽, сезонная динамика'],
-        ['ksylophone-2.png', 'Ассортимент ABC/XYZ: 72 SKU, средний ROI 44,23%, матрица ABC×XYZ, точечная диаграмма «выручка × маржа»'],
-        ['ksylophone-3.png', 'Маркетинг: CAC и конверсия по 7 каналам — Influencer 0,05%, Referral 0,30%'],
-        ['ksylophone-4.png', 'Склад и оборачиваемость: стоимость остатков, оборот по категориям, holding cost']
+        ['ksylophone-1.jpg', 'Обзор бизнеса: выручка 17,1 млн ₽, маржа 42,63%, средний чек 19 214 ₽, сезонная динамика'],
+        ['ksylophone-2.jpg', 'Ассортимент ABC/XYZ: 72 SKU, средний ROI 44,23%, матрица ABC×XYZ, точечная диаграмма «выручка × маржа»'],
+        ['ksylophone-3.jpg', 'Маркетинг: CAC и конверсия по 7 каналам — Influencer 0,05%, Referral 0,30%'],
+        ['ksylophone-4.jpg', 'Склад и оборачиваемость: стоимость остатков, оборот по категориям, holding cost']
       ],
       stack: 'Yandex DataLens · SQL · подготовка данных (CSV) · ABC-XYZ · unit-экономика · ROI · GMROI'
     },
@@ -89,8 +89,8 @@
       link: 'https://github.com/ChegodaevaTaisiia/etl-diploma',
       linkLabel: 'Код на GitHub',
       shots: [
-        ['etl-1.png', 'Граф DAG main_etl в Airflow: параллельный extract из 5 источников → валидация → transform → параллельный load'],
-        ['etl-2.png', 'Дашборд в Grafana поверх витрины: выручка, заказы, средний чек по дням, география']
+        ['etl-1.jpg', 'Граф DAG main_etl в Airflow: параллельный extract из 5 источников → валидация → transform → параллельный load'],
+        ['etl-2.jpg', 'Дашборд в Grafana поверх витрины: выручка, заказы, средний чек по дням, география']
       ],
       stack: 'Apache Airflow 2.11 · Python · pandas · PostgreSQL · MongoDB · Docker Compose · SQL (DWH, «звезда») · SCD Type 2 · Grafana'
     }

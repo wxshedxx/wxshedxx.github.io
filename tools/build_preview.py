@@ -15,13 +15,24 @@ case_js = (ROOT / "js/case.js").read_text(encoding="utf-8")
 data_src = re.search(r"(var DATA = \{.*?\n  \};)", case_js, re.S).group(1)
 todo_src = re.search(r"(var TODO = .*?;)", case_js).group(1)
 
+# inline работ-скриншоты as data URIs for the preview's renderCase
+import base64 as _b64, json as _json
+_shots = {}
+_wd = ROOT / "assets" / "works"
+if _wd.is_dir():
+    for _p in _wd.iterdir():
+        if _p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}:
+            _mt = "image/jpeg" if _p.suffix.lower() in {".jpg", ".jpeg"} else f"image/{_p.suffix.lower()[1:]}"
+            _shots[_p.name] = f"data:{_mt};base64," + _b64.b64encode(_p.read_bytes()).decode()
+shots_map = _json.dumps(_shots)
+
 
 import base64
 
 _MIME = {".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp"}
 
 def _inline_assets(b):
-    for rel in ["assets/folders", "assets/stickers", "assets/about"]:
+    for rel in ["assets/folders", "assets/stickers", "assets/about", "assets/works"]:
         d = ROOT / rel
         if not d.is_dir():
             continue
@@ -76,16 +87,24 @@ html = f"""<meta charset="utf-8">
 <script>
 {todo_src}
 {data_src}
+var SHOTS = {shots_map};
 function renderCase(id){{
   var d = DATA[id] || DATA.p1;
   var m = document.getElementById('case');
   if(!m) return;
   function step(k,h){{return '<section class="case-step"><div class="case-step__k">'+k+'</div><div class="case-step__b">'+h+'</div></section>';}}
+  var IMG=/\\.(png|jpe?g|webp)$/i;
   var shots='';
-  if(d.shots.length){{d.shots.forEach(function(s){{shots+='<figure><div class="case-shot"><span>'+s[0]+'</span></div><figcaption>'+s[1]+'</figcaption></figure>';}});}}
+  if(d.shots.length){{d.shots.forEach(function(s){{
+    var inner = IMG.test(s[0])
+      ? '<img src="'+(SHOTS[s[0]]||('../assets/works/'+s[0]))+'" alt="" onerror="this.remove()"><span>скрин будет добавлен</span>'
+      : '<span>'+s[0]+'</span>';
+    shots+='<figure><div class="case-shot'+(IMG.test(s[0])?' has-img':'')+'">'+inner+'</div><figcaption>'+s[1]+'</figcaption></figure>';
+  }});}}
   else shots='<p>Без скриншотов — NDA.</p>';
+  var linkHtml = d.link ? '<p style="padding-top:6px"><a class="blk" href="'+d.link+'" target="_blank" rel="noopener">'+(d.linkLabel||'Открыть')+' &rarr;</a></p>' : '';
   m.innerHTML =
-    '<div class="case-hd"><p class="eyebrow">кейс '+d.n+'</p><h1 class="huge" style="margin-top:10px">'+d.title+'</h1><p class="sub">'+d.sub+'</p></div>'+
+    '<div class="case-hd"><p class="eyebrow">кейс '+d.n+'</p><h1 class="huge" style="margin-top:10px">'+d.title+'</h1><p class="sub">'+d.sub+'</p>'+linkHtml+'</div>'+
     step('контекст<br>что было до меня','<p>'+d.context+'</p>')+
     step('данные<br>что пришло','<p>'+d.data+'</p>')+
     step('что не сошлось<br>что выкинула','<p>'+d.cut+'</p>')+
