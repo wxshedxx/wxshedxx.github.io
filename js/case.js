@@ -34,8 +34,7 @@
       link: 'https://github.com/ChegodaevaTaisiia/university-group-bot',
       linkLabel: 'Код на GitHub',
       shots: [
-        ['starosta-1.png', 'Главное меню и панель старосты — все действия кнопками'],
-        ['starosta-2.png', 'Расписание дня: числитель/знаменатель, преподаватель, аудитория, навигация по дням']
+        ['starosta-1.png', 'Слева — панель старосты и меню (всё кнопками); справа — расписание дня с числителем/знаменателем, преподавателем и аудиторией']
       ],
       stack: 'Python · aiogram 3 · SQLAlchemy 2 (async) · SQLite · Alembic · APScheduler · Anthropic Claude (Haiku) · selectolax · rapidfuzz · Docker · pytest'
     },
