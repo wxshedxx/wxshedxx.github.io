@@ -4,4 +4,6 @@ Thumbs.db
 node_modules/
 .vscode/
 assets/**/*.orig.png
+assets/works/*.pdf
+assets/works/_*/
 _notes/
