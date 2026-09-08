@@ -182,7 +182,7 @@
     step('результат<br>что изменилось', '<p>' + d.result + '</p>') +
     step('скриншоты', shotsHtml) +
     '<p class="case-stack">' + d.stack + '</p>' +
-    '<p class="lede" style="padding-block:20px 0">Хотите разобрать похожую задачу — <a href="https://t.me/taisechko" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">напишите в телеграм →</a></p>';
+    '<p class="lede" style="padding-block:20px 0">Хотите разобрать похожую задачу — <a href="https://t.me/wxshedxx" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">напишите в телеграм →</a></p>';
 
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();
