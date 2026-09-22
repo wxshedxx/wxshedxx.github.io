@@ -153,11 +153,11 @@
     d.shots.forEach(function (s) {
       var src = s[0], cap = s[1];
       var inner = IMG_RE.test(src)
-        ? '<img src="../assets/works/' + src + '" alt="' + cap.replace(/"/g, '') +
-          '" onerror="this.remove()"><span>скрин будет добавлен</span>'
+        ? '<div class="case-shot__inner"><span class="case-shot__tag">скриншот</span>' +
+          '<button type="button" class="case-shot__open">Показать →</button></div>'
         : '<span>' + src + '</span>';
-      shotsHtml += '<figure><div class="case-shot' + (IMG_RE.test(src) ? ' has-img' : '') + '">' +
-        inner + '</div><figcaption>' + cap + '</figcaption></figure>';
+      shotsHtml += '<figure><div class="case-shot' + (IMG_RE.test(src) ? ' case-shot--gate' : '') +
+        '" data-src="../assets/works/' + src + '">' + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
     });
   } else {
     shotsHtml = '<p>Без скриншотов — NDA.</p>';
@@ -183,6 +183,43 @@
     step('скриншоты', shotsHtml) +
     '<p class="case-stack">' + d.stack + '</p>' +
     '<p class="lede" style="padding-block:20px 0">Хотите разобрать похожую задачу — <a href="https://t.me/wxshedxx" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:4px">напишите в телеграм →</a></p>';
+
+  initShotGates(m);
+
+  function initShotGates(root) {
+    var box = document.getElementById('lightbox');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'lightbox';
+      box.className = 'lightbox';
+      box.innerHTML = '<button type="button" class="lightbox__close">Закрыть ×</button><img alt=""><p class="lightbox__cap"></p>';
+      document.body.appendChild(box);
+      var boxImg = box.querySelector('img'), boxCap = box.querySelector('.lightbox__cap');
+      function closeBox() { box.classList.remove('is-open'); boxImg.src = ''; }
+      box.querySelector('.lightbox__close').addEventListener('click', closeBox);
+      box.addEventListener('click', function (e) { if (e.target === box) closeBox(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeBox(); });
+      box.openShot = function (src, cap) {
+        boxImg.src = src; boxImg.alt = cap || ''; boxCap.textContent = cap || '';
+        box.classList.add('is-open');
+      };
+    }
+    root.querySelectorAll('.case-shot--gate').forEach(function (gate) {
+      var src = gate.getAttribute('data-src');
+      var probe = new Image();
+      probe.onerror = function () {
+        gate.classList.add('case-shot--missing');
+        var inner = gate.querySelector('.case-shot__inner');
+        if (inner) inner.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
+      };
+      probe.src = src;
+      var btn = gate.querySelector('.case-shot__open');
+      if (btn) btn.addEventListener('click', function () {
+        var cap = gate.parentElement.querySelector('figcaption');
+        document.getElementById('lightbox').openShot(src, cap ? cap.textContent : '');
+      });
+    });
+  }
 
   var yr = document.getElementById('year');
   if (yr) yr.textContent = new Date().getFullYear();

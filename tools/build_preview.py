@@ -96,10 +96,11 @@ function renderCase(id){{
   var IMG=/\\.(png|jpe?g|webp)$/i;
   var shots='';
   if(d.shots.length){{d.shots.forEach(function(s){{
+    var src = SHOTS[s[0]]||('../assets/works/'+s[0]);
     var inner = IMG.test(s[0])
-      ? '<img src="'+(SHOTS[s[0]]||('../assets/works/'+s[0]))+'" alt="" onerror="this.remove()"><span>скрин будет добавлен</span>'
+      ? '<div class="case-shot__inner"><span class="case-shot__tag">скриншот</span><button type="button" class="case-shot__open">Показать &rarr;</button></div>'
       : '<span>'+s[0]+'</span>';
-    shots+='<figure><div class="case-shot'+(IMG.test(s[0])?' has-img':'')+'">'+inner+'</div><figcaption>'+s[1]+'</figcaption></figure>';
+    shots+='<figure><div class="case-shot'+(IMG.test(s[0])?' case-shot--gate':'')+'" data-src="'+src+'">'+inner+'</div><figcaption>'+s[1]+'</figcaption></figure>';
   }});}}
   else shots='<p>Без скриншотов — NDA.</p>';
   var linkHtml = d.link ? '<p style="padding-top:6px"><a class="blk" href="'+d.link+'" target="_blank" rel="noopener">'+(d.linkLabel||'Открыть')+' &rarr;</a></p>' : '';
@@ -112,6 +113,42 @@ function renderCase(id){{
     step('результат<br>что изменилось','<p>'+d.result+'</p>')+
     step('скриншоты',shots)+
     '<p class="case-stack">'+d.stack+'</p>';
+  initShotGates(m);
+}}
+
+function initShotGates(root){{
+  var box = document.getElementById('lightbox');
+  if(!box){{
+    box = document.createElement('div');
+    box.id = 'lightbox';
+    box.className = 'lightbox';
+    box.innerHTML = '<button type="button" class="lightbox__close">Закрыть &times;</button><img alt=""><p class="lightbox__cap"></p>';
+    document.body.appendChild(box);
+    var boxImg = box.querySelector('img'), boxCap = box.querySelector('.lightbox__cap');
+    function closeBox(){{ box.classList.remove('is-open'); boxImg.src=''; }}
+    box.querySelector('.lightbox__close').addEventListener('click', closeBox);
+    box.addEventListener('click', function(e){{ if(e.target===box) closeBox(); }});
+    document.addEventListener('keydown', function(e){{ if(e.key==='Escape') closeBox(); }});
+    box.openShot = function(src, cap){{
+      boxImg.src = src; boxImg.alt = cap||''; boxCap.textContent = cap||'';
+      box.classList.add('is-open');
+    }};
+  }}
+  root.querySelectorAll('.case-shot--gate').forEach(function(gate){{
+    var src = gate.getAttribute('data-src');
+    var probe = new Image();
+    probe.onerror = function(){{
+      gate.classList.add('case-shot--missing');
+      var inner = gate.querySelector('.case-shot__inner');
+      if(inner) inner.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
+    }};
+    probe.src = src;
+    var btn = gate.querySelector('.case-shot__open');
+    if(btn) btn.addEventListener('click', function(){{
+      var cap = gate.parentElement.querySelector('figcaption');
+      document.getElementById('lightbox').openShot(src, cap?cap.textContent:'');
+    }});
+  }});
 }}
 
 (function(){{
