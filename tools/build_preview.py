@@ -102,7 +102,7 @@ function renderCase(id){{
       : '<span>'+s[0]+'</span>';
     shots+='<figure><div class="case-shot'+(IMG.test(s[0])?' case-shot--gate':'')+'" data-src="'+src+'">'+inner+'</div><figcaption>'+s[1]+'</figcaption></figure>';
   }});}}
-  else shots='<p>Без скриншотов — NDA.</p>';
+  else shots='<p>'+(d.shotsNote||'Без скриншотов.')+'</p>';
   var linkHtml = d.link ? '<p style="padding-top:6px"><a class="blk" href="'+d.link+'" target="_blank" rel="noopener">'+(d.linkLabel||'Открыть')+' &rarr;</a></p>' : '';
   m.innerHTML =
     '<div class="case-hd"><p class="eyebrow">кейс '+d.n+'</p><h1 class="huge" style="margin-top:10px">'+d.title+'</h1><p class="sub">'+d.sub+'</p>'+linkHtml+'</div>'+
