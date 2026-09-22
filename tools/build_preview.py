@@ -98,7 +98,7 @@ function renderCase(id){{
   if(d.shots.length){{d.shots.forEach(function(s){{
     var src = SHOTS[s[0]]||('../assets/works/'+s[0]);
     var inner = IMG.test(s[0])
-      ? '<div class="case-shot__inner"><span class="case-shot__tag">скриншот</span><button type="button" class="case-shot__open">Показать &rarr;</button></div>'
+      ? '<img src="'+src+'" alt=""><button type="button" class="case-shot__open">Смотреть в цвете &rarr;</button>'
       : '<span>'+s[0]+'</span>';
     shots+='<figure><div class="case-shot'+(IMG.test(s[0])?' case-shot--gate':'')+'" data-src="'+src+'">'+inner+'</div><figcaption>'+s[1]+'</figcaption></figure>';
   }});}}
@@ -136,18 +136,20 @@ function initShotGates(root){{
   }}
   root.querySelectorAll('.case-shot--gate').forEach(function(gate){{
     var src = gate.getAttribute('data-src');
-    var probe = new Image();
-    probe.onerror = function(){{
+    var img = gate.querySelector('img');
+    if(img) img.addEventListener('error', function(){{
       gate.classList.add('case-shot--missing');
-      var inner = gate.querySelector('.case-shot__inner');
-      if(inner) inner.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
-    }};
-    probe.src = src;
-    var btn = gate.querySelector('.case-shot__open');
-    if(btn) btn.addEventListener('click', function(){{
+      gate.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
+    }});
+    function open(){{
+      if(gate.classList.contains('case-shot--missing')) return;
       var cap = gate.parentElement.querySelector('figcaption');
       document.getElementById('lightbox').openShot(src, cap?cap.textContent:'');
-    }});
+    }}
+    gate.addEventListener('click', open);
+    gate.setAttribute('tabindex','0');
+    gate.setAttribute('role','button');
+    gate.addEventListener('keydown', function(e){{ if(e.key==='Enter'||e.key===' '){{ e.preventDefault(); open(); }} }});
   }});
 }}
 

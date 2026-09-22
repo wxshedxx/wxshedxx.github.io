@@ -225,12 +225,16 @@ body[data-page="case"] { background: var(--white); }
 .case-shot + figcaption { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .04em; color: var(--cold); text-transform: uppercase; line-height: 1.5; }
 .case-stack { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .06em; text-transform: uppercase; padding-block: 18px; }
 
-/* скриншоты закрыты по умолчанию — чтобы цветной DataLens/Grafana не спорил с вайбом страницы; открываются по клику в лайтбокс */
-.case-shot--gate .case-shot__inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.case-shot__tag { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
-.case-shot__open { font: inherit; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; border: var(--border); background: var(--milk); color: var(--wash); padding: 10px 20px; cursor: pointer; }
+/* скриншоты видны сразу, но приглушены (ч/б + притушены) — цветной DataLens/Grafana не спорит с вайбом страницы; полный цвет по клику в лайтбоксе */
+.case-shot--gate { cursor: pointer; }
+.case-shot--gate img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; background: var(--wash); z-index: 1; filter: grayscale(.85) contrast(.92) brightness(.95); transition: filter .15s ease; }
+.case-shot--gate:hover img, .case-shot--gate:focus-within img { filter: grayscale(.25) contrast(1) brightness(1); }
+.case-shot__open { position: absolute; z-index: 2; right: 10px; bottom: 10px; font: inherit; font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; border: var(--border); background: var(--milk); color: var(--wash); padding: 8px 16px; cursor: pointer; }
 .case-shot__open:hover, .case-shot__open:focus-visible { background: var(--wash); color: var(--milk); }
-.case-shot--missing .case-shot__tag { color: var(--cold); }
+.case-shot--missing { display: grid; place-items: center; }
+.case-shot--missing img { display: none; }
+.case-shot--missing .case-shot__open { position: static; }
+.case-shot__tag { font-family: var(--f-mono); font-size: var(--fs-xs); letter-spacing: .14em; text-transform: uppercase; color: var(--graphite); }
 
 .lightbox { position: fixed; inset: 0; background: rgba(30, 28, 31, .94); display: none; align-items: center; justify-content: center; z-index: 999; padding: 32px; }
 .lightbox.is-open { display: flex; }

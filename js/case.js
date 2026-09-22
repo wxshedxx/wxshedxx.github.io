@@ -153,8 +153,8 @@
     d.shots.forEach(function (s) {
       var src = s[0], cap = s[1];
       var inner = IMG_RE.test(src)
-        ? '<div class="case-shot__inner"><span class="case-shot__tag">скриншот</span>' +
-          '<button type="button" class="case-shot__open">Показать →</button></div>'
+        ? '<img src="../assets/works/' + src + '" alt="' + cap.replace(/"/g, '') + '">' +
+          '<button type="button" class="case-shot__open">Смотреть в цвете →</button>'
         : '<span>' + src + '</span>';
       shotsHtml += '<figure><div class="case-shot' + (IMG_RE.test(src) ? ' case-shot--gate' : '') +
         '" data-src="../assets/works/' + src + '">' + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
@@ -206,18 +206,20 @@
     }
     root.querySelectorAll('.case-shot--gate').forEach(function (gate) {
       var src = gate.getAttribute('data-src');
-      var probe = new Image();
-      probe.onerror = function () {
+      var img = gate.querySelector('img');
+      if (img) img.addEventListener('error', function () {
         gate.classList.add('case-shot--missing');
-        var inner = gate.querySelector('.case-shot__inner');
-        if (inner) inner.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
-      };
-      probe.src = src;
-      var btn = gate.querySelector('.case-shot__open');
-      if (btn) btn.addEventListener('click', function () {
+        gate.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
+      });
+      function open() {
+        if (gate.classList.contains('case-shot--missing')) return;
         var cap = gate.parentElement.querySelector('figcaption');
         document.getElementById('lightbox').openShot(src, cap ? cap.textContent : '');
-      });
+      }
+      gate.addEventListener('click', open);
+      gate.setAttribute('tabindex', '0');
+      gate.setAttribute('role', 'button');
+      gate.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
   }
 
