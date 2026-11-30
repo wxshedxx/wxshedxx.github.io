@@ -13,10 +13,10 @@
   document.querySelectorAll('[data-copy]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var val = btn.getAttribute('data-copy');
-      var span = btn.querySelector('span:last-child') || btn;
+      var span = btn.querySelector('[data-copy-status]') || btn.querySelector('span:last-child') || btn;
       var restore = span.textContent;
       function done(ok) {
-        span.textContent = ok ? 'скопировано' : val;
+        span.textContent = ok ? 'адрес скопирован ✓' : 'выделите и скопируйте адрес';
         setTimeout(function () { span.textContent = restore; }, 1300);
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {

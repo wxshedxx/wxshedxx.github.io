@@ -2,8 +2,6 @@
 (function () {
   'use strict';
 
-  var TODO = '<span class="todo">раздел заполняется — напишите Таисии, что здесь было</span>';
-
   var DATA = {
     p1: {
       n: '01', title: 'KSYLOPHONE — дашборды в DataLens',
@@ -54,10 +52,10 @@
       sub: 'Бот, который сам собирает и публикует новости в телеграм.',
       context: 'Канал вели руками. Отбор и переписывание занимали час в день.',
       data: 'RSS и страницы источников. Разный HTML, дубли, мусор.',
-      cut: TODO,
+      cut: '',
       solution: 'Парсер → фильтр релевантности → переписывание под шаблон нейромоделью → публикация. Ручная работа свелась к проверке.',
-      result: 'Публикация без участия человека. <span class="todo">объём — по запросу</span>',
-      shots: [['лента канала — по запросу', 'подпись — по запросу']],
+      result: 'Публикация без участия человека.',
+      shots: [],
       stack: 'Python · парсинг · LLM'
     },
     p5: {
@@ -67,7 +65,7 @@
       data: 'Под NDA.',
       cut: 'Под NDA.',
       solution: 'Реализация продуктовых фич на JavaScript в рамках задач команды.',
-      result: '<span class="todo">по запросу</span>',
+      result: '',
       shots: [],
       shotsNote: 'Без скриншотов — NDA.',
       stack: 'JavaScript'
@@ -123,7 +121,7 @@
       data: 'Выгрузки телематической платформы: реестр ТС по типам и группам (тягачи, автобусы, спецтехника, топливозаправщики, прицепы и т.д.), терминалы по типам и моделям (Galileosky, Navtelecom Flex, АвтоГРАФ GSM), статусы связи, диагностика терминалов (зажигание, обороты двигателя, GPS-сигнал, напряжение питания), диагностика ДУТ (тарировка, ошибки датчика, колебания топлива), события сливов топлива по ТС.',
       cut: 'Сначала все индикаторы шапки считались по одному правилу «больше — зеленее». Для «Неактивных» и «Демонтажа» это давало обратный смысл: высокий процент — это плохо, а кружок горел зелёным. Развела логику: для этих двух метрик шкала инверсная. Плюс добавила сводный индикатор «Итоговый статус» — он считает число проблемных зон по всем блокам и загорается жёлтым или красным, чтобы по одному кружку было видно, нужен ли разбор.',
       solution: 'Структура отчёта «Ключевые показатели автопарка»: шапка с 5 индикаторами (охват системой, активны, неактивны, демонтаж, итоговый статус) и явными порогами светофора — охват >90% зелёный / 75–90% жёлтый / <75% красный, активность >95 / 85–95 / <85 — и 6 аналитических блоков: статистика объектов по группам ТС, использование терминалов по типам, сливы топлива, диагностика ДУТ, диагностика терминалов, связь терминалов. Шаблон в Excel из трёх листов — логика и пороги, лист для ввода данных аудита, собранный дашборд, — чтобы аудит повторялся каждый период по одному шаблону. Визуализация: круговая по структуре парка, линейчатые по типам терминалов и категориям диагностики, treemap по расходу топлива.',
-      result: 'Аудит стал повторяемым: один шаблон, единые пороги, сборка через лист ввода данных. По каждому парку видно долю ТС вне реального мониторинга — нет связи, демонтаж, неоснащённые или несточёные ДУТ — и адресный список оборудования на замену и тарировку. <span class="todo">Цифры конкретного аудита и эффект для клиента — по запросу.</span>',
+      result: 'Аудит стал повторяемым: один шаблон, единые пороги, сборка через лист ввода данных. По каждому парку видно долю ТС вне реального мониторинга — нет связи, демонтаж, неоснащённые или несточёные ДУТ — и адресный список оборудования на замену и тарировку. Цифры конкретного аудита и эффект для клиента — по запросу.',
       shots: [
         ['fleet-audit-1.png', 'Дашборд: структура парка по группам ТС, типы терминалов, диагностика терминалов, ключевые счётчики'],
         ['fleet-audit-2.png', 'Блок расхода топлива, диагностики ДУТ и анализа связи терминалов — по ТС и категориям'],
@@ -156,6 +154,7 @@
   var m = document.getElementById('case');
 
   function step(k, html) {
+    if (!html || html === '<p></p>') return '';
     return '<section class="case-step"><div class="case-step__k">' + k + '</div><div class="case-step__b">' + html + '</div></section>';
   }
 
@@ -166,13 +165,13 @@
       var src = s[0], cap = s[1];
       var inner = IMG_RE.test(src)
         ? '<img src="../assets/works/' + src + '" alt="' + cap.replace(/"/g, '') + '">' +
-          '<button type="button" class="case-shot__open">Смотреть в цвете →</button>'
+          '<span class="case-shot__open">Увеличить ↗</span>'
         : '<span>' + src + '</span>';
-      shotsHtml += '<figure><div class="case-shot' + (IMG_RE.test(src) ? ' case-shot--gate' : '') +
-        '" data-src="../assets/works/' + src + '">' + inner + '</div><figcaption>' + cap + '</figcaption></figure>';
+      shotsHtml += '<figure><button type="button" class="case-shot' + (IMG_RE.test(src) ? ' case-shot--gate' : '') +
+        '" data-src="../assets/works/' + src + '">' + inner + '</button><figcaption>' + cap + '</figcaption></figure>';
     });
   } else {
-    shotsHtml = '<p>' + (d.shotsNote || 'Без скриншотов.') + '</p>';
+    shotsHtml = d.shotsNote ? '<p>' + d.shotsNote + '</p>' : '';
   }
 
   var linkHtml = d.link
@@ -220,8 +219,9 @@
       var src = gate.getAttribute('data-src');
       var img = gate.querySelector('img');
       if (img) img.addEventListener('error', function () {
-        gate.classList.add('case-shot--missing');
-        gate.innerHTML = '<span class="case-shot__tag">скрин будет добавлен</span>';
+        var section = gate.closest('.case-step');
+        gate.closest('figure').remove();
+        if (section && !section.querySelector('figure')) section.remove();
       });
       function open() {
         if (gate.classList.contains('case-shot--missing')) return;
@@ -229,9 +229,6 @@
         document.getElementById('lightbox').openShot(src, cap ? cap.textContent : '');
       }
       gate.addEventListener('click', open);
-      gate.setAttribute('tabindex', '0');
-      gate.setAttribute('role', 'button');
-      gate.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
     });
   }
 
